@@ -7,3 +7,5 @@ Welcome to the azure-armrest wiki! Here you will find documentation on how to us
 [Service Classes](https://github.com/ManageIQ/azure-armrest/wiki/Service-Classes)
 
 [Models](https://github.com/ManageIQ/azure-armrest/wiki/Models)
+
+[Storage Accounts](https://github.com/ManageIQ/azure-armrest/wiki/Storage-Accounts)
