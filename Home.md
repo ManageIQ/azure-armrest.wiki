@@ -8,6 +8,8 @@ Here you will find documentation on how to use the azure-armrest gem to interfac
 
 [Service Classes](https://github.com/ManageIQ/azure-armrest/wiki/Service-Classes)
 
+[Common Service Class Methods](https://github.com/ManageIQ/azure-armrest/wiki/Common-Resource-Group-Based-Service-Methods)
+
 [Models](https://github.com/ManageIQ/azure-armrest/wiki/Models)
 
 [Storage Accounts](https://github.com/ManageIQ/azure-armrest/wiki/Storage-Accounts)
