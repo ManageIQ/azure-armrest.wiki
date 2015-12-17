@@ -7,6 +7,19 @@ The VirtualMachineService class is likely to be used extensively, and it contain
 vms = Azure::Armrest::VirtualMachineService.new(conf)
 ```
 
+#### Common Methods
+
+The VirtualMachineService class supports the common methods available to all ResourceBaseGroupService subclasses.
+
+```
+rg = 'some_resource_group'
+
+vm = vms.get('some_vm', rg)
+vms.list(rg).each{ |vm| p vm.name }
+vms.list_all(rg).each{ |vm| p vm.name }
+vms.delete('some_vm', rg)
+```
+
 #### Additional Methods
 
 ```
