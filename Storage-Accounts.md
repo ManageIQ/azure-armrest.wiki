@@ -20,3 +20,6 @@ p storage_account.containers(key)
 p storage_account.blobs(some_container, key)
 ```
 
+#### Future Plans
+
+We plan to autogenerate custom Shared Access Signature (SAS) tokens if a key isn't explicitly provided so that you can skip that step.
