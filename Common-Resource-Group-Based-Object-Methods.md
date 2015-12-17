@@ -11,7 +11,7 @@ The common set of methods are:
 
 #### Create or Update
 
-The create method takes a name, a resource group, and a hash of options.
+The create method takes a name, a resource group, and a hash of options and creates the resource.
 
 ```
 # Example:
@@ -33,3 +33,15 @@ nis.create('test-nic', 'some_group', options)
 The exact nature of the options hash is dependent on the type of resource you are trying to create. The documentation for which parameters are required and which are optional is far too extensive for us to document inline. Therefore, it requires that you look up the Azure REST documentation yourself to see which options you must pass, and in what configuration.
 
 Note that the update method is really just an alias for create. The Azure API will simply update the existing resource if it already exists.
+
+#### Delete
+
+The delete method takes a name and a resource group name and deletes the resource.
+
+```
+# Example:
+
+vms = Azure::Armrest::VirtualMachineService.new(conf)
+vms.delete('some_vm', 'some_resource_group')
+```
+This is an asynchronous operation that may take a minute or so to complete, depending on the resource type. You will have to poll the resource to know exactly when it's actually been deleted, possibly using the get method.
