@@ -20,6 +20,8 @@ puts vm['properties']['storage_profile']['os_disk']['vhd']['uri']
 ```
 Note that either approach may be used.
 
-The properties/methods available on the object depend what the Azure API returns for that particular REST call. Note that StorageAccount model objects are special:
+The properties/methods available on the object depend what the Azure API returns for that particular REST call.
+
+Note that StorageAccount model objects are special:
 
 [StorageAccounts](https://github.com/ManageIQ/azure-armrest/wiki/Storage-Accounts)
