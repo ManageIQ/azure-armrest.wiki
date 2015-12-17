@@ -23,8 +23,8 @@ vms.delete('some_vm', rg)
 #### Additional Methods
 
 ```
-# Returns a list of VirtualMachineSize objects that contain information about available
-# VM sizes that can be provisioned.
+# Returns a list of VirtualMachineSize objects that contain information
+# about available VM sizes that can be provisioned.
 series = vms.series.first
 p series.name
 p series.number_of_cores
