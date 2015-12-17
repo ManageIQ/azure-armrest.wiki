@@ -14,7 +14,8 @@ First, you'll need the gem.
 
 At the moment, the azure-armrest gem requires a service account. That means you'll need a tenant ID, a client ID and a client key. Once you have those, you can create a configuration object like so.
 
-    require 'azure-armrest' # Or, require 'azure/armrest' - either one will work.
+     # Or, require 'azure/armrest' - either one will work.
+    require 'azure-armrest'
 
     conf = Azure::Armrest::ArmrestService.configure(
       :tenant_id       => "xxxxxxxxx",
