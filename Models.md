@@ -32,9 +32,9 @@ pp nic.to_h
 
 ```
 
-Note that StorageAccount model objects are special in that they have custom methods:
+Note that StorageAccount model objects are special in that they have custom methods.
 
-[StorageAccounts](https://github.com/ManageIQ/azure-armrest/wiki/Storage-Accounts)
+See [StorageAccounts](https://github.com/ManageIQ/azure-armrest/wiki/Storage-Accounts)
 
 
 
