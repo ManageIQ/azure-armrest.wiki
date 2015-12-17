@@ -1,3 +1,25 @@
 ### List of Service Classes
 
-The azure-armrest gem contains a series of "Service" classes that wrap various Azure resources. Most are descendants of a class called ResourceGroupBasedService, which provides a common set of methods for its subclasses.
+The azure-armrest gem contains a series of "Service" classes that wrap various Azure resources. Most Service classes are descendants of a class called ResourceGroupBasedService, which provides a common set of methods for its subclasses.
+
+All classes fall under the Azure::Armrest namespace.
+
+* ArmrestService
+* AvailabilitySetService
+* Insights::AlertService
+* Insights::EventService
+* Network::IpAddressService
+* Network::NetworkInterfaceService
+* Network::NetworkSecurityGroupService
+* Network::SecurityRuleService
+* Network::SubnetService
+* Network::VirtualNetworkService
+* ResourceGroupService
+* ResourceProviderService
+* ResourceService
+* StorageAccountService
+* TemplateDeploymentService
+* VirtualMachineExtensionService
+* VirtualMachineImageService
+* VirtualMachineService
+
