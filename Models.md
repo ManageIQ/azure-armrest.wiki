@@ -29,12 +29,11 @@ nic = nis.list(some_group).first
 
 pp nic.to_json
 pp nic.to_h
-
 ```
 
 Note that StorageAccount model objects are special in that they have custom methods.
 
-See [StorageAccounts](https://github.com/ManageIQ/azure-armrest/wiki/Storage-Accounts)
+See [StorageAccounts](https://github.com/ManageIQ/azure-armrest/wiki/Storage-Accounts).
 
 
 
