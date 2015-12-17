@@ -59,3 +59,34 @@ nsg = nsgs.get('some_security_group', 'some_resource_group')
 puts nsg.name
 p nsg.properties.security_rules
 ```
+
+#### List
+
+The list method takes a resource group. It returns a list of model objects for all instances of that resource found within the given resource group.
+
+```
+# Example:
+
+ipas = Azure::Armrest::Network::IpAddressService.new(conf)
+
+ipas.list('some_group').each do |ip|
+  p ip
+end
+```
+
+#### List All
+
+The list_all method is similar to the list method, but returns a list of model objects for all instances in all resource groups for the current subscription.
+
+```
+# Example:
+
+vns = Azure::Armrest::Network::VirtualNetworkService.new(conf)
+
+vns.list_all.each do |vn|
+  p vn
+end
+```
+
+
+
