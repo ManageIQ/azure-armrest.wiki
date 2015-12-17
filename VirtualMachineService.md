@@ -20,17 +20,6 @@ vms.list_all.each{ |vm| p vm.name }
 vms.delete('some_vm', rg)
 ```
 
-#### Additional Methods
-
-```
-# Returns a list of VirtualMachineSize objects that contain information
-# about available VM sizes that can be provisioned.
-series = vms.series.first
-
-p series.name
-p series.number_of_cores
-p series.os_disk_size_in_mb
-```
 
 #### Instance View vs Model View
 
@@ -41,9 +30,21 @@ You have the option to pass a 3rd parameter to the _get_ method, or to use an ex
 ```
 # Examples:
 
-vms.get('some_vm', rg) # => Gets model view
+vms.get('some_vm', rg)            # => Gets model view
 vms.get_model_view('some_vm', rg) # => Same as above
 
-vms.get('some_vm', rg, false) # => Gets instance view
+vms.get('some_vm', rg, false)        # => Gets instance view
 vms.get_instance_view('some_vm', rg) # => Same as above
+```
+
+#### Series
+
+The _series_ method returns a list of VirtualMachineSize objects that contain information about available VM sizes that can be provisioned.
+
+```
+series = vms.series.first
+
+p series.name
+p series.number_of_cores
+p series.os_disk_size_in_mb
 ```
