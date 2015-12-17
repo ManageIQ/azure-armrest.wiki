@@ -7,8 +7,9 @@ The common set of methods are:
 * get
 * list
 * list_all
+* update
 
-#### Create
+#### Create or Update
 
 The create method takes a name, a resource group, and a hash of options.
 
@@ -30,3 +31,5 @@ nis.create('test-nic', 'some_group', options)
 ```
 
 The exact nature of the options hash is dependent on the type of resource you are trying to create. The documentation for which parameters are required and which are optional is far too extensive for us to document inline. Therefore, it requires that you look up the Azure REST documentation yourself to see which options you must pass, and in what configuration.
+
+Note that the update method is really just an alias for create. The Azure API will simply update the existing resource if it already exists.
