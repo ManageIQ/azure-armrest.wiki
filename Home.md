@@ -1,4 +1,6 @@
-Welcome to the azure-armrest wiki! Here you will find documentation on how to use the azure-armrest gem to interface with the Microsoft Azure cloud platform using Ruby.
+Welcome to the azure-armrest wiki!
+
+Here you will find documentation on how to use the azure-armrest gem to interface with the Microsoft Azure cloud platform using Ruby.
 
 [About This Library](https://github.com/ManageIQ/azure-armrest/wiki/About-This-Library)
 
