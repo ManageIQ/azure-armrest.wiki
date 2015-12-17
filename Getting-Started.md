@@ -20,6 +20,8 @@ At the moment, the azure-armrest gem requires a service account. That means you'
 
 Note that you are not obligated to provide a subscription ID. However, if you do not, the gem will use the first subscription ID it finds for your credentials.
 
+You may also specify a resource_group identifier. If provided, all resource group based services will use that group for all methods by default. Otherwise, you must specify the resource group for most methods.
+
 Now that you have a configuration object, you can pass it to the various "Service" classes. These are basically organized and modeled after the Windows API.
 
     vms = Azure::Armrest::VirtualMachineService.new(conf)
