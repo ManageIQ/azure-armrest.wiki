@@ -20,8 +20,24 @@ puts vm['properties']['storage_profile']['os_disk']['vhd']['uri']
 ```
 Note that either approach may be used.
 
-The properties/methods available on the object depend what the Azure API returns for that particular REST call.
+The properties/methods available on the object depend what the Azure API returns for that particular REST call. If you are unsure of the properties/methods available for the returned object, an easy way to inspect the object is to call either .to_json or .to_h on the object.
 
-Note that StorageAccount model objects are special:
+```
+# Example:
+require 'pp'
+nis = Azure::Armrest::Network::NetworkInterfaceService.new(conf)
+nic = nis.list(some_group).first
+
+pp nic.to_json
+pp nic.to_h
+
+```
+
+Note that StorageAccount model objects are special in that they have custom methods:
 
 [StorageAccounts](https://github.com/ManageIQ/azure-armrest/wiki/Storage-Accounts)
+
+
+
+
+
