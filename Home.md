@@ -30,3 +30,5 @@ Now that you have a configuration object, you can pass it to the various "Servic
 
     vms = Azure::Armrest::VirtualMachineService.new(conf)
     sas = Azure::Armrest::StorageAccountService.new(conf)
+
+[Service Classes](https://github.com/ManageIQ/azure-armrest/wiki/Service-Classes)
