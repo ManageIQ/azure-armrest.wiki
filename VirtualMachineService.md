@@ -16,7 +16,7 @@ rg = 'some_resource_group'
 
 vm = vms.get('some_vm', rg)
 vms.list(rg).each{ |vm| p vm.name }
-vms.list_all(rg).each{ |vm| p vm.name }
+vms.list_all.each{ |vm| p vm.name }
 vms.delete('some_vm', rg)
 ```
 
