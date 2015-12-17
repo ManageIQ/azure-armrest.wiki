@@ -45,3 +45,17 @@ vms = Azure::Armrest::VirtualMachineService.new(conf)
 vms.delete('some_vm', 'some_resource_group')
 ```
 This is an asynchronous operation that may take a minute or so to complete, depending on the resource type. You will have to poll the resource to know exactly when it's actually been deleted, possibly using the get method.
+
+#### Get
+
+The get method takes a name and a resource group. It returns a corresponding model object for that type of service.
+
+```
+# Example:
+
+nsgs = Azure::Armrest::Network::NetworkSecurityGroupService.new(conf)
+nsg = nsgs.get('some_security_group', 'some_resource_group')
+
+puts nsg.name
+p nsg.properties.security_rules
+```
