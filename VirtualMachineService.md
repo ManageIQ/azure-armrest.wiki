@@ -33,3 +33,17 @@ p series.os_disk_size_in_mb
 ```
 
 #### Instance View vs Model View
+
+Unlike other resource types, there are two possible "views" for a virtual machine - instance view and model view. The difference is in the type of object and information they return. By default, the _get_ method retrieves the model view since it includes information about the model that was submitted to Azure, and is similar to the output used for the _create_ method. The instance view largely returns status information for the VM.
+
+You have the option to pass a 3rd parameter to the _get_ method, or to use an explicit method.
+
+```
+# Examples:
+
+vms.get('some_vm', rg) # => Gets model view
+vms.get_model_view('some_vm', rg) # => Same as above
+
+vms.get('some_vm', rg, false) # => Gets instance view
+vms.get_instance_view('some_vm', rg) # => Same as above
+```
