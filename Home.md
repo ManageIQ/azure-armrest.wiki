@@ -17,3 +17,5 @@ The azure-armrest gem is a Ruby interface for interfacing with the Microsoft Azu
 [Storage Accounts](https://github.com/ManageIQ/azure-armrest/wiki/Storage-Accounts)
 
 [Provisioning From A Snapshot](https://github.com/ManageIQ/azure-armrest/wiki/Provisioning-a-VM-from-a-Snapshot)
+
+[Virtual Machines](https://github.com/ManageIQ/azure-armrest/wiki/VirtualMachineService)
