@@ -8,7 +8,7 @@ require 'securerandom' # In the Ruby stdlib
 conf = Azure::Armrest::ArmrestService.configure( ... ) # Your info here.
 ```
 
-First, you must know where the image is that you want to copy. The StorageAccountService class may help you here for dynamic lookup. For demo purposes, we're just going to provide the location.
+First, you must know where the image is that you want to copy. The StorageAccountService class may help you here for dynamic lookup. For demo purposes, we're just going to provide a location. You can always find it via the portal, too.
 
 ```
 src_uri = "https://somestorage123.blob.core.windows.net/system/Microsoft.Compute/Images/some-container/your-img-osDisk.714a9ffb-55c8-4e31-951f-d26307b5afa4.vhd"
