@@ -60,3 +60,7 @@ Note that you must still run the _sysprep_ command on the VM in question. In pra
 The _capture_ method saves an already generalized and sysprep'ed image to the storage account associated with the VM. You can pass :vhdPrefix, :destinationContainerName and :overwriteVhds as options.
 
 Note that the :destinationContainerName will actually be nested under "system/Microsoft.Compute/Images".
+
+#### Deallocate
+
+The _deallocate_ methods stops and deallocates, but does not destroy, a virtual machine.
