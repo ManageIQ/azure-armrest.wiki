@@ -76,3 +76,5 @@ vms.stop('some_vm', 'some_group')
 vms.start('some_vm', 'some_group')
 vms.restart('some_vm', 'some_group')
 ```
+
+Note that all power operations are asynchronous. It is up to you to poll them if you need to check their status.
