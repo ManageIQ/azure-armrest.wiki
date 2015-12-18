@@ -1,8 +1,11 @@
 There are two ways to provision a VM. One is to attach an existing VHD. The other, and more likely approach, is to copy a VM image. Below is a step by step guide to the second approach using The azure-armrest gem.
 
 ```
+# Yep, we'll need this first.
 require 'azure-armest' # This library
 require 'securerandom' # In the Ruby stdlib
+
+conf = Azure::Armrest::ArmrestService.configure( ... ) # Your info here.
 ```
 
 First, you must know where the image is that you want to copy. The StorageAccountService class may help you here for dynamic lookup.
