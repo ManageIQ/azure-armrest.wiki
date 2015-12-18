@@ -23,3 +23,7 @@ p storage_account.blobs(some_container, key)
 #### Future Plans
 
 We plan to autogenerate custom Shared Access Signature (SAS) tokens if a key isn't explicitly provided so that you can skip that step.
+
+#### More Information
+
+For information on the StorageAccountService class, please see [StorageAccountService](https://github.com/ManageIQ/azure-armrest/wiki/StorageAccountService).
