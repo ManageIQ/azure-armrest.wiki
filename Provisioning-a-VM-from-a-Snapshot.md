@@ -8,7 +8,7 @@ require 'securerandom' # In the Ruby stdlib
 First, you must know where the image is that you want to copy. The StorageAccountService class may help you here for dynamic lookup.
 
 ```
-src_uri = "https://miqazuredan12006.blob.core.windows.net/system/Microsoft.Compute/Images/some-container/dan-img-osDisk.714a9ffb-55c8-4e31-951f-d26307b5afa4.vhd"
+src_uri = "https://somestorage123.blob.core.windows.net/system/Microsoft.Compute/Images/some-container/dan-img-osDisk.714a9ffb-55c8-4e31-951f-d26307b5afa4.vhd"
 ```
 
 Second, you must provide a target location. This is a storage account URI, followed by a container name, followed by the name of the image you want to create. We follow MS practices here and add a GUID to the image name to ensure uniqueness.
