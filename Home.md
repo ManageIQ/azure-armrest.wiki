@@ -13,3 +13,5 @@ Here you will find documentation on how to use the azure-armrest gem to interfac
 [Models](https://github.com/ManageIQ/azure-armrest/wiki/Models)
 
 [Storage Accounts](https://github.com/ManageIQ/azure-armrest/wiki/Storage-Accounts)
+
+[Provisioning From A Snapshot](https://github.com/ManageIQ/azure-armrest/wiki/Provisioning-a-VM-from-a-Snapshot)
