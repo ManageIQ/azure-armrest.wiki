@@ -2,6 +2,8 @@
 
 The azure-armrest gem is a Ruby interface for interfacing with the Microsoft Azure cloud platform.
 
+#### More Information
+
 [About This Library](https://github.com/ManageIQ/azure-armrest/wiki/About-This-Library)
 
 [Getting Started](https://github.com/ManageIQ/azure-armrest/wiki/Getting-Started)
