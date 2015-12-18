@@ -72,4 +72,15 @@ Note that, at the time of this writing, the :osType can only be "Windows" or "Li
 
 #### Dynamically Determine the OS Type of an Image
 
+Getting the OS type from a VM is a bit tricky, but it's possible. You will need to use the StorageAccountService to get the storage account, get the properties for that account, and then check metadata property like so:
+
+```
+sas = Azure::Armrest::StorageAccountService.new(conf)
+key = sas.list_account_keys('somestorage123', 'your_group').fetch('key1')
+
+acct = sas.get('somestorage123', 'your_group')
+src = "Microsoft.Compute/Images/your-container/your-img-osDisk.714a9ffb-55c8-4e31-951f-d26307b5afa4.vhd"
+
+properties = acct.blob_properties('system', src, key)
 blob_properties.x_ms_meta_microsoftazurecompute_ostype
+```
