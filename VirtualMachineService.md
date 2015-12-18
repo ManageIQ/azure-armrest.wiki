@@ -64,3 +64,15 @@ Note that the :destinationContainerName will actually be nested under "system/Mi
 #### Deallocate
 
 The _deallocate_ methods stops and deallocates, but does not destroy, a virtual machine.
+
+#### Power Operations
+
+The _start_, _stop_ and _restart_ methods are all available as power operations for an Azure VM.
+
+```
+# Example:
+
+vms.stop('some_vm', 'some_group')
+vms.start('some_vm', 'some_group')
+vms.restart('some_vm', 'some_group')
+```
