@@ -15,7 +15,7 @@ Second, you must provide a target location. This is a storage account URI, follo
 
 We also recommend that you use a common, easily recognizable container name for storing all of your custom provisioning.
 
-`vhd_uri = "http://miqazuredan12006.blob.core.windows.net/your_company/testprov1_" + SecureRandom.uuid + ".vhd"`
+`vhd_uri = "http://somestorage123.blob.core.windows.net/your_company/testprov1_" + SecureRandom.uuid + ".vhd"`
 
 One thing you must have first is a NIC that you will attach to the VM. You can either create a new one or use an existing one. For this example, we'll just use an existing one. While we're at it, we'll also need a VirtualMachineService instance.
 
