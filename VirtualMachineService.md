@@ -78,3 +78,7 @@ vms.restart('some_vm', 'some_group')
 ```
 
 Note that all power operations are asynchronous. It is up to you to poll them if you need to check their status.
+
+#### Additional Information
+
+See [Provisioning a VM from a Snapshot](https://github.com/ManageIQ/azure-armrest/wiki/Provisioning-a-VM-from-a-Snapshot) for creating a VM from a snapshot using the azure-armrest gem.
