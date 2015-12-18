@@ -53,4 +53,4 @@ p series.os_disk_size_in_mb
 
 The _generalize_ method is used when preparing to save a VM as an image.
 
-Note that you must still call _sysprep_ on the VM in question. In practice, you are more likely to pass the -generalize switch to the _sysprep_ command than use this method, but it's here if you need it.
+Note that you must still run the _sysprep_ command on the VM in question. In practice, you are more likely to pass the -generalize switch to the _sysprep_ command than use this method, but it's here if you need it.
