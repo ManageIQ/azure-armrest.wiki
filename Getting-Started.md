@@ -26,3 +26,9 @@ Now that you have a configuration object, you can pass it to the various "Servic
 
     vms = Azure::Armrest::VirtualMachineService.new(conf)
     sas = Azure::Armrest::StorageAccountService.new(conf)
+
+### HTTP Proxies
+
+You can specify an HTTP proxy in the configure method if necessary using the :proxy key. By default it will use your 'http_proxy' environment variable, if set.
+
+Because storage account models make their own requests for blobs, tables and files, you may need to set the proxy on those objects separately. They also use your 'http_proxy' environment variable, if set.
