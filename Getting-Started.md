@@ -18,7 +18,7 @@ At the moment, the azure-armrest gem requires a service account. That means you'
       :subscription_id => "abcd1234xyz" # Optional
     )
 
-Note that you are not obligated to provide a subscription ID. However, if you do not, the gem will use the first subscription ID it finds for your credentials.
+Note that you are not obligated to provide a subscription ID. However, if you do not, the gem will use the first enabled subscription ID it finds for your credentials.
 
 You may also specify a resource_group identifier. If provided, all resource group based services will use that group for all methods by default. Otherwise, you must specify the resource group for most methods.
 
