@@ -1,4 +1,4 @@
-There are two ways to provision a VM. One is to attach an existing VHD. The other, and more likely approach, is to copy a VM image. Below is a step by step guide to the second approach using The azure-armrest gem.
+There are two ways to provision a VM. One is to attach an existing VHD. The other, and more likely approach, is to copy a VM image. Below is a step by step guide to the second approach using the azure-armrest gem.
 
 ```
 # Require what we need, setup your configuration information.
