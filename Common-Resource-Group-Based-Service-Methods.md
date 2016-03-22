@@ -88,5 +88,17 @@ vns.list_all.each do |vn|
 end
 ```
 
+### Subservices
 
+The ResourceGroupBasedSubservice class is a subclass of ResourceGroupBasedService class. It is also an abstract class meant to be subclassed by "nested" resource service classes, such as the Network::SubnetService class.
 
+It provides the same list of methods that the ResourceGroupBasedService class does. The primary difference is that subservice classes require an additional argument for each of the provided methods.
+
+```
+# Example:
+vns = Azure::Armrest::Network::VirtualNetworkService.new(conf)
+sns = Azure::Armrest::Network::SubnetService.new(conf)
+
+vn = vns.list_all.map(&:name).first
+p sns.list(name, some_group)
+```
