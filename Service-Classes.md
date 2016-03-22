@@ -17,6 +17,7 @@ All classes fall under the Azure::Armrest namespace.
 * Network::SubnetService
 * Network::VirtualNetworkService
 * ResourceGroupService
+* ResourceGroupBasedSubservice
 * ResourceProviderService
 * ResourceService
 * Sql::SqlDatabaseService
