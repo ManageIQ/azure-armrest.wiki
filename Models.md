@@ -35,7 +35,44 @@ Note that StorageAccount model objects are special in that they have custom meth
 
 See [StorageAccounts](https://github.com/ManageIQ/azure-armrest/wiki/Storage-Accounts).
 
+### Pretty Printing Models
 
+Your models may contain a lot of information, and will be difficult to read if you just call .inspect on them. We recommend using the awesome_print gem with an indent of -2.
+```
+# In your $HOME/.aprc file
+AwesomePrint.defaults = {
+  :indent => -2
+}
+```
 
+```
+# Get a single storage account and inspect it with awesome_print
+require 'awesome_print'
+acct = storage_account_service.get('your_storage_account', 'your_resource_group')
+ap acct
+```
 
+```
+# Sample results
 
+{
+  "id"         => "/subscriptions/xxx-yyy-zzz/resourceGroups/your_resource_group/providers/Microsoft.Storage/storageAccounts/someacct12345",
+  "location"   => "East US",
+  "name"       => "someacct12345",
+  "properties" => {
+    "accountType"       => "Standard_LRS",
+    "creationTime"      => "2016-03-18T17:30:25.7028008Z",
+    "primaryEndpoints"  => {
+      "blob"  => "https://someacct12345.blob.core.windows.net/",
+      "file"  => "https://someacct12345.file.core.windows.net/",
+      "queue" => "https://someacct12345.queue.core.windows.net/",
+      "table" => "https://someacct12345.table.core.windows.net/"
+    },
+    "primaryLocation"   => "East US",
+    "provisioningState" => "Succeeded",
+    "statusOfPrimary"   => "available"
+  },
+  "tags"       => {},
+  "type"       => "Microsoft.Storage/storageAccounts"
+}
+```
