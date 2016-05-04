@@ -1,6 +1,6 @@
 ### Metrics in Azure
 
-You can get metrics for a particular resource using the azure-armrest gem.
+You will probably want to collect metrics on your various resources within Azure at some point. This page explains how to do that.
 
 ### Available Metrics
 
