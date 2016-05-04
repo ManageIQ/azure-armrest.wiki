@@ -1,0 +1,1 @@
+[Metrics](https://github.com/ManageIQ/azure-armrest/wiki/Insights:-Metrics)
