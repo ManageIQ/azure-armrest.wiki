@@ -22,4 +22,4 @@ The azure-armrest gem is a Ruby interface for interfacing with the Microsoft Azu
 
 [Virtual Machines](https://github.com/ManageIQ/azure-armrest/wiki/VirtualMachineService)
 
-[Metrics](https://github.com/ManageIQ/azure-armrest/wiki/Insights:-Metrics)
+[Insights](https://github.com/ManageIQ/azure-armrest/wiki/Insights)
