@@ -19,7 +19,7 @@ met  = Azure::Armrest::Insights::MetricsService.new(conf)
 rgroup  = 'your_group'
 vm_name = 'your_vm'
 
-metrics = met.list('Microsoft.Compute', 'virtualMachines', your_vm, your_group)
+metrics = met.list('Microsoft.Compute', 'virtualMachines', vm_name, rgroup)
 
 time_grains = {
   "PT1M"  => "1 Minute",
