@@ -174,3 +174,53 @@ Total: 45828014080.0
 Count: 240
 VM Name: miqazure-oraclelinux1
 ```
+
+### Understanding the Data
+
+Based on our earlier example you can see that the date range for our metric is between 2016-03-26 and 2016-04-05. You also know that the time grain is 1 hour (PT1H), the metric is specified as an "average" (as opposed to a "total"), and the unit is "bytes". Below is some sample data from that table.
+
+The average, minimum and maximum specify the relevant value for a metric of type "average". The total specifies the value for a metric type of "total". The count indicates the number of individual data points in the average. A quick math check will show that the average is the total divided by the count.
+
+The data points are every 15 seconds for metrics with a time grain of 1 minute, 30 seconds for metrics with a time grain of 5 or 60 minutes, and every 30 minutes for metrics retrieved with a time grain of 12 hours.
+
+The Timestamp is the precise time at which the data was recorded. The Timestamp (R) is rounded to the time grain. In this case, it's rounded to the hour.
+
+```
+Name: "\\Memory\\UsedMemory"
+Timestamp: 2016-04-06T13:00:18.2062982Z
+Timestamp (R): 2016-04-06T12:00:00Z
+Min: 192937984.0
+Max: 192937984.0
+Avg: 192937984.0
+Total: 46305116160.0
+Count: 240
+VM Name: miqazure-oraclelinux1
+
+Name: "\\Memory\\UsedMemory"
+Timestamp: 2016-04-06T12:00:18.0958001Z
+Timestamp (R): 2016-04-06T11:00:00Z
+Min: 191889408.0
+Max: 192937984.0
+Avg: 192920507.73333332
+Total: 46300921856.0
+Count: 240
+VM Name: miqazure-oraclelinux1
+```
+
+Here is another example from a different metric, but this uses a metric unit of "percent" instead of bytes.
+
+```
+Name: "\\Memory\\PercentAvailableMemory"
+Timestamp: 2016-04-06T11:00:18.0374178Z
+Timestamp (R): 2016-04-06T10:00:00Z
+Min: 72.0
+Max: 73.0
+Avg: 72.2875
+Total: 17349.0
+Count: 240
+VM Name: miqazure-oraclelinux1
+```
+
+# Viewing the Data Visually
+
+If you look at the new portal, you can edit the "Monitoring" graph below the name of the VM, and you will see a list of items that corresponds to the metric names that the azure-armrest gem provides. This is nice for lining up what you see with our gem vs what Microsoft is showing you with a graphical interface.
