@@ -14,12 +14,12 @@ Below is a sample program that looks for metrics for available memory on a parti
 require 'azure-armrest'
 
 conf = Azure::Armrest::ArmrestService.configure(<credentials>)
-met  = Azure::Armrest::Insights::MetricsService.new(conf)
+mets = Azure::Armrest::Insights::MetricsService.new(conf)
 
 rgroup  = 'your_group'
 vm_name = 'your_vm'
 
-metrics = met.list('Microsoft.Compute', 'virtualMachines', vm_name, rgroup)
+metrics = mets.list('Microsoft.Compute', 'virtualMachines', vm_name, rgroup)
 
 time_grains = {
   "PT1M"  => "1 Minute",
