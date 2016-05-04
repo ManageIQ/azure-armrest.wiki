@@ -53,9 +53,10 @@ metrics.each do |metric|
 
   puts
 end
+```
+Here is some sample output, edited for clarity:
 
-# Sample output, edited for clarity
-
+```
 Metric Name: Memory available
 Start: 0001-01-01 00:00:00 UTC
 End: 0001-01-01 00:00:00 UTC
