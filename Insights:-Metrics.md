@@ -217,7 +217,7 @@ Max: 73.0
 Avg: 72.2875
 Total: 17349.0
 Count: 240
-VM Name: miqazure-oraclelinux1
+VM Name: your_vm_name
 ```
 
 # Viewing the Data Visually
