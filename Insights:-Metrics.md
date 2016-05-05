@@ -194,7 +194,7 @@ Max: 192937984.0
 Avg: 192937984.0
 Total: 46305116160.0
 Count: 240
-VM Name: miqazure-oraclelinux1
+VM Name: your_vm_name
 
 Name: "\\Memory\\UsedMemory"
 Timestamp: 2016-04-06T12:00:18.0958001Z
@@ -204,7 +204,7 @@ Max: 192937984.0
 Avg: 192920507.73333332
 Total: 46300921856.0
 Count: 240
-VM Name: miqazure-oraclelinux1
+VM Name: your_vm_name
 ```
 
 Here is another example from a different metric, but this uses a metric unit of "percent" instead of bytes.
