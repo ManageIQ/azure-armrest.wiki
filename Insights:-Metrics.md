@@ -231,4 +231,5 @@ If you look at the new portal, you can edit the "Monitoring" graph below the nam
 
 # Further Reading
 
-https://www.datadoghq.com/blog/how-to-collect-azure-metrics/
+* More on gathering metrics: https://www.datadoghq.com/blog/how-to-collect-azure-metrics/
+* More on partitions and partition keys: https://msdn.microsoft.com/en-us/library/azure/hh508997.aspx
