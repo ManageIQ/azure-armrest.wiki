@@ -140,6 +140,10 @@ more_results = storage_account.table_data(
 )
 ```
 
+Another thing you can do to reduce the response size is to use the `:select` option to limit the results to just the results that you care about. Note that you will still receive various bits of ODATA information.
+
+   :select => "Total,Timestamp" # Add this to table_data call.
+
 ### Inspecting Metrics Data
 
 Finally, let's look at some actual table data. As mentioned earlier, multiple resources can share the same storage account. To determine which VM a particular record refers to, we have to inspect the partition key, or filter on it up front. For this example we inspect and parse it:
