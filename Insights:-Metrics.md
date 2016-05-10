@@ -224,3 +224,7 @@ VM Name: your_vm_name
 # Viewing the Data Visually
 
 If you look at the new portal, you can edit the "Monitoring" graph below the name of the VM, and you will see a list of items that corresponds to the metric names that the azure-armrest gem provides. This is nice for lining up what you see with our gem vs what Microsoft is showing you with a graphical interface.
+
+# Further Reading
+
+https://www.datadoghq.com/blog/how-to-collect-azure-metrics/
