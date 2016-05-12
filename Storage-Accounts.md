@@ -2,6 +2,8 @@ The StorageAccount model is specially tailored with custom methods over and abov
 
 Because these resources can be independently accessed, a separate authentication step was implemented by Microsoft. This is handled as transparently as possible within the azure-armrest gem, but it does require that you provide a key. The good news is that this key is very easy to get at.
 
+### Getting Storage Account information
+
 ```
 # Example:
 
