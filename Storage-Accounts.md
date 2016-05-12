@@ -20,6 +20,19 @@ p storage_account.containers(key)
 p storage_account.blobs(some_container, key)
 ```
 
+#### Create a Storage Account
+```
+sas = Azure::Armrest::StorageAccountService.new(conf)
+
+options = {
+  :location   => 'West US',
+  :properties => {:accountType => 'Standard_LRS'},
+  :tags       => {:my_company => true}
+}
+
+sas.create('mystorage', group, options)
+```
+
 #### Future Plans
 
 We plan to autogenerate custom Shared Access Signature (SAS) tokens if a key isn't explicitly provided so that you can skip that step.
