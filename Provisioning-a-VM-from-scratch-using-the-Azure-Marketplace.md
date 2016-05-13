@@ -223,3 +223,15 @@ options = {
 vms = Azure::Armrest::VirtualMachineService.new(conf)
 vms.create('your_vm', resource_group, options)
 ```
+
+#### Additional information on creating VM's
+
+https://msdn.microsoft.com/en-us/library/azure/mt163591.aspx
+
+### Not Shown Here
+
+Things that I have not shown here but of possible interest to you are:
+
+* Availability Sets
+* Load Balancing
+* Network Security Groups
