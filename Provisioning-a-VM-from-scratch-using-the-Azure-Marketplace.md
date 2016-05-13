@@ -141,3 +141,81 @@ p vmis.skus(offer, location, publisher)
 
 # Get a list of versions for that SKU, e.g. '16.04.201604203'
 p vmis.versions(sku, offer, location, publisher)
+
+### Step 6: Provision a Virtual Machine
+
+Finally, the last step! For our purposes, we will assume a Ubuntu VM using the following information:
+```
+publisher = 'canonical'
+offer     = 'ubuntuserver'
+sku       = '16.04.0-LTS'
+version   = '16.04.201604203'
+```
+
+With that in place, we need two additional bits of information. First, the NIC we will attach to the VM. Once attached, we will have a public IP that we can ssh into. Second, we will need the storage account information.
+
+```
+nic     = nic.get('your_nic', resource_group)
+storage = sas.get('your_storage', resource_group)
+```
+
+For storage purposes, we have to tell Azure where the VM will live exactly, in the form of a .vhd file. Best practices suggest that we should attach a GUID to the end of the file name to guarantee uniqueness, and put it in a subfolder that you can easily identify.
+
+```
+require 'securerandom'
+endpoint   = storage.properties.primary_endpoints.blob
+target_uri = File.join(endpoint, 'your_organization', "#{your_vm_name}_" + SecureRandom.uuid) + '.vhd'
+```
+
+Finally, we can get to the code that creates the VM. Note that we only use a subset of the possible options. This is a fairly basic setup, but to make things a bit more interesting, I've also included an init script for Ubuntu's cloud-init that will be executed when the VM is provisioned. You would perform more advanced tasks in the real world.
+
+Also keep in mind that the options for Linux VM's are slightly different than for Windows VM's. See the documentation for details.
+```
+require 'base64'
+
+initscript = %Q{
+#cloud-config
+  write_files:
+    - path: /test.txt
+      permissions: "0644"
+      owner: "dberger"
+      content: |
+        Hello World
+}
+initscript = Base64.encode64(initscript) # Must be encoded
+
+# Now we need the 
+
+options = {
+  :name => 'your_vm',
+  :location => location,
+  :properties => {
+    :hardwareProfile => { :vmSize => 'Standard_A1' },
+    :osProfile => {
+      :adminUserName => 'your_user',
+      :adminPassword => 'your_pass123!',
+      :computerName  => 'whatever',
+      :customData    => initscript,
+      :linuxConfiguration => {
+        :disablePasswordAuthentication => false
+      }
+    },
+    :storageProfile => {
+      :imageReference => {
+        :publisher => publisher,
+        :offer     => offer,
+        :sku       => sku,
+        :version   => version
+      },
+      :osDisk => {
+        :name         => storage.name,
+        :vhd          => { :uri => target_uri },
+        :createOption => 'FromImage',
+        :caching      => 'ReadWrite'
+      }
+    },
+    :networkProfile => {
+      :networkInterfaces => [{:id => nic.id}]
+    },
+  }
+}
