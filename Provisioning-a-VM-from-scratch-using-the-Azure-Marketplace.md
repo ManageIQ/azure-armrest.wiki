@@ -54,7 +54,7 @@ https://msdn.microsoft.com/en-us/library/azure/mt163564.aspx
 Presumably you will want to access your VM externally, so you'll need to create a public IP address for it. For our purposes, we'll create a typical dynamic IPv4 resource. Note that this resource isn't available until it's actually attached to a NIC, and that NIC is attached to a VM. More on that later.
 
 ```
-ias = Azure::Armrest::Network::IpAddressService.new(conf)
+ips = Azure::Armrest::Network::IpAddressService.new(conf)
 
 options = {
   :location => location,
@@ -69,7 +69,7 @@ options = {
   }
 }
 
-ias.create('your_public_ip', resource_group, options)
+ips.create('your_public_ip', resource_group, options)
 ```
 #### Additional information on creating a public IP resource
 
@@ -92,3 +92,33 @@ vnet = vns.get('your_network', resource_group)
 
 https://msdn.microsoft.com/en-us/library/azure/mt163661.aspx
 
+### Step 4: Create a NIC
+
+Now that you have a public IP and a virtual network, we need to create a NIC with the associated public IP, and attach it to the virtual network's subnet.
+
+ip     = ips.get('your_public_ip', resource_group)
+vnet   = vns.get('your_virtual_network', resource_group)
+subnet = vnet.properties.subnets.first
+
+options = {
+  :name       => name,
+  :location   => location,
+  :properties => {
+    :ipConfigurations => [
+      {
+        :name => name,
+        :properties => {
+          :subnet          => {:id => subnet.id},
+          :publicIPAddress => {:id => ip.id}
+        }
+      }
+    ]
+  }
+}
+
+nis.create(name, group, options)
+```
+
+####
+
+https://msdn.microsoft.com/en-us/library/azure/mt163668.aspx
