@@ -6,7 +6,7 @@ This explains the multi-step process of provisioning a VM from the Azure Marketp
     resource_group = 'your_resource_group'
     location = 'centralus'
 
-While not all resources need to reside in the same location, I have done so for ease of demonstration, as well as sanity.
+While not all resources necessarily need to reside in the same location, I have done so for ease of demonstration, as well as sanity.
 
 Also keep in mind that I do not cover every possible option for all of the resources I generate here - there are just too many. The goal is to provide you with the basics. I will link to the full documentation where appropriate, and you can adjust as needed.
 
@@ -40,6 +40,7 @@ options = {
 }
 
 sas.create('your_storage', resource_group, options)
+storage = sas.get('your_storage', resource_group)
 
 #### Additional information on creating a storage accounts
 
