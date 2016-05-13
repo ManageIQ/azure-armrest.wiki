@@ -48,3 +48,30 @@ storage = sas.get('your_storage', resource_group)
 #### Additional information on creating a storage accounts
 
 https://msdn.microsoft.com/en-us/library/azure/mt163564.aspx
+
+### Step 2: Create a Public IP Address
+
+Presumably you will want to access your VM externally, so you'll need to create a public IP address for it. For our purposes, we'll create a typical dynamic IPv4 resource. Note that this resource isn't available until it's actually attached to a NIC, and that NIC is attached to a VM. More on that later.
+
+```
+ias = Azure::Armrest::Network::IpAddressService.new(conf)
+
+options = {
+  :location => location,
+  :properties => {
+    :publicIPAddressVersion   => 'IPv4',
+    :publicIPAllocationMethod => 'Dynamic',
+    :idleTimeoutInMinutes     => 4,
+    :dnsSettings => {
+      :domainNameLabel => 'your_domain',
+      :fqdn            => 'whatever.centralus.cloudapp.azure.com'
+    }
+  }
+}
+
+ias.create('your_public_ip', resource_group, options)
+```
+#### Additional information on creating a public IP resource
+
+https://msdn.microsoft.com/en-us/library/azure/mt163590.aspx
+
