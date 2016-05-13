@@ -183,9 +183,8 @@ initscript = %Q{
       content: |
         Hello World
 }
-initscript = Base64.encode64(initscript) # Must be encoded
 
-# Now we need the 
+initscript = Base64.encode64(initscript) # Must be encoded
 
 options = {
   :name => 'your_vm',
@@ -220,3 +219,7 @@ options = {
     },
   }
 }
+
+vms = Azure::Armrest::VirtualMachineService.new(conf)
+vms.create('your_vm', resource_group, options)
+```
