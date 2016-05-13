@@ -75,3 +75,20 @@ ias.create('your_public_ip', resource_group, options)
 
 https://msdn.microsoft.com/en-us/library/azure/mt163590.aspx
 
+### Step 3: Create a Virtual Network
+
+Before we can create a NIC and attach our public IP address to it, we'll need a Virtual Network. You can use an existing one or create a new one:
+
+```
+vns = Azure::Armrest::Network::VirtualNetworkService.new(conf)
+
+# Get an existing virtual network
+vnet = vns.get('your_network', resource_group)
+
+# Create a new virtual network
+# TODO: Add this
+```
+#### Additional information on creating virtual networks
+
+https://msdn.microsoft.com/en-us/library/azure/mt163661.aspx
+
