@@ -95,7 +95,7 @@ https://msdn.microsoft.com/en-us/library/azure/mt163661.aspx
 ### Step 4: Create a NIC
 
 Now that you have a public IP and a virtual network, we need to create a NIC with the associated public IP, and attach it to the virtual network's subnet.
-
+```
 ip     = ips.get('your_public_ip', resource_group)
 vnet   = vns.get('your_virtual_network', resource_group)
 subnet = vnet.properties.subnets.first
