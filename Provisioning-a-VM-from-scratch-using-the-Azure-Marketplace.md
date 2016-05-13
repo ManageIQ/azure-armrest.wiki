@@ -141,6 +141,7 @@ p vmis.skus(offer, location, publisher)
 
 # Get a list of versions for that SKU, e.g. '16.04.201604203'
 p vmis.versions(sku, offer, location, publisher)
+```
 
 ### Step 6: Provision a Virtual Machine
 
