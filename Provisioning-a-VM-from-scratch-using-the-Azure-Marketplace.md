@@ -41,6 +41,7 @@ options = {
 
 sas.create('your_storage', resource_group, options)
 storage = sas.get('your_storage', resource_group)
+```
 
 #### Additional information on creating a storage accounts
 
