@@ -122,3 +122,22 @@ nis.create(name, group, options)
 #### Additional information on creating network interface cards.
 
 https://msdn.microsoft.com/en-us/library/azure/mt163668.aspx
+
+### Step 5: Find out what's on the Marketplace
+
+Before you can provision a VM you need to know what's available to you. For our purposes we'll need publisher information, their offers, the skus, and their versions. You can get at that information like so:
+
+```
+vmis = Azure::Armrest::VirtualMachineImageService.new(conf)
+
+# Get a list of publisher objects, e.g. 'Canonical', 'MicrosoftWindowsServer'
+p vmis.publishers(location).map(&:name)
+
+# Get a list of offers from that publisher, e.g. 'WindowsServer', 'UbuntuServer'
+p vmis.offers(location, 'MicrosoftWindowsServer').map(&:name)
+
+# Get a list of SKU's for that offer, e.g. '2008-R2-SP1', '16.04.0-LTS'
+p vmis.skus(offer, location, publisher)
+
+# Get a list of versions for that SKU, e.g. '16.04.201604203'
+p vmis.versions(sku, offer, location, publisher)
