@@ -1,3 +1,5 @@
+### Introduction
+
 This explains the multi-step process of provisioning a VM from the Azure Marketplace from scratch. In all code examples I assume that you have required the azure-armrest gem and have previously stored your configuration object in the variable `conf`. I will also use the variables `resource_group` and `location`, and assume that all of your resources will be in the same resource group and the same location.
 
     require 'azure-armrest'
