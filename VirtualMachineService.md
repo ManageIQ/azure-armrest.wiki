@@ -83,4 +83,4 @@ Note that all power operations are asynchronous. It is up to you to poll them if
 
 * [Provisioning a VM from a Snapshot](https://github.com/ManageIQ/azure-armrest/wiki/Provisioning-a-VM-from-a-Snapshot) for creating a VM from a snapshot.
 
-* [Provisioning a VM from scratch from the Marketplace](https://github.com/ManageIQ/azure-armrest/wiki/Provisioning-a-VM-from-scratch-using-the-Azure-Marketplace) for creating a VM from the Marketplace.
+* [Provisioning a VM from scratch](https://github.com/ManageIQ/azure-armrest/wiki/Provisioning-a-VM-from-scratch-using-the-Azure-Marketplace) for creating a VM from the Marketplace.
