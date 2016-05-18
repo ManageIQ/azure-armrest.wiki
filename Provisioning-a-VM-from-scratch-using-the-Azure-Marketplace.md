@@ -51,7 +51,7 @@ https://msdn.microsoft.com/en-us/library/azure/mt163564.aspx
 
 ### Step 2: Create a Public IP Address
 
-Presumably you will want to access your VM externally, so you'll need to create a public IP address for it. For our purposes, we'll create a typical dynamic IPv4 resource. Note that this resource isn't available until it's actually attached to a NIC, and that NIC is attached to a VM. More on that later.
+Presumably you will want to access your VM externally, so you'll need to create a public IP address for it. For our purposes, we'll create a typical dynamic IPv4 resource. Note that the IP isn't available until it's actually attached to a NIC, and that NIC is attached to a VM. More on that later.
 
 ```
 ips = Azure::Armrest::Network::IpAddressService.new(conf)
