@@ -96,6 +96,7 @@ https://msdn.microsoft.com/en-us/library/azure/mt163661.aspx
 
 Now that you have a public IP and a virtual network, we need to create a NIC with the associated public IP, and attach it to the virtual network's subnet.
 ```
+nis    = Azure::Armrest::Network::NetworkInterfaceService.new(conf)
 ip     = ips.get('your_public_ip', resource_group)
 vnet   = vns.get('your_virtual_network', resource_group)
 subnet = vnet.properties.subnets.first
