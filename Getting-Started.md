@@ -1,6 +1,10 @@
 ### Getting Started
 
-First, you'll need the gem.
+If you don't already have credentials, you'll need to get some:
+
+[Adding a Service Principal](https://github.com/ManageIQ/azure-armrest/wiki/Adding-a-Service-Principal)
+
+Then, you'll need the gem.
 
     gem install azure-armrest
 
