@@ -6,7 +6,7 @@
 
 Here we'll create a service principal that will generate the credentials you need for headless authentication.
 
-* Go to the classic portal at manage.windowsazure.com. Select the appropriate account type, which is probably a "personal" account if it resembles your home or work email address.
+* Go to the classic portal at http://manage.windowsazure.com. Select the appropriate account type, which is probably a "personal" account if it resembles your home or work email address.
 
 * On the left side, scroll down a bit and select "Active Directory".
 
@@ -25,7 +25,7 @@ Here we'll create a service principal that will generate the credentials you nee
 
 * After creation, select the "configure" tab, and scroll down.
   - Note your client ID. Copy and paste that somewhere.
-  - Where it says "keys" select 1 year or 2 years (your choice), but don't save anything just yet.
+  - Where it says "keys" select 1 year or 2 years (your choice), but don't save anything yet.
   - At the bottom where it says "permissions to other applications" click "add application", and select "Windows Azure Service Management". Once added, click the "delegated permissions" drop down and select "Access Azure Service Management as Organization".
 
 * Click save, and scroll up to the "keys" section again. **MAKE NOTE OF YOUR CLIENT KEY AT THIS POINT**. Copy and paste that somewhere, as well as your client ID.
