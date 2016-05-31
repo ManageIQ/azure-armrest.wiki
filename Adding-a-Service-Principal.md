@@ -4,7 +4,7 @@
 
 #### Part 1 - The Classic Portal
 
-Here we'll create a service principal that will generate the credentials you need for headless authentication.
+Here we'll create a service principal that will generate the credentials you need for headless authentication. You will need admin privileges to perform these steps. If you don't have the proper privileges, find someone who does.
 
 * Go to the classic portal at http://manage.windowsazure.com. Select the appropriate account type, which is probably a "personal" account if it resembles your home or work email address.
 
