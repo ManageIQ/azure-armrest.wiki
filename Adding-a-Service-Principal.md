@@ -1,0 +1,54 @@
+## Adding a Service Principal in Azure
+
+### Using the Portals
+
+#### Part 1 - The Classic Portal
+
+Here we'll create a service principal that will generate the credentials you need for headless authentication.
+
+* Go to the classic portal at manage.windowsazure.com. Select the appropriate account type, which is probably a "personal" account if it resembles your home or work email address.
+
+* On the left side, scroll down a bit and select "Active Directory".
+
+* Click on the default directory.
+   - If you see more than one, mouse over each one, and you'll see a popup at the bottom. The value on the right side of the popup will show the tenant ID. Pick the appropriate one.
+
+* Select the "Applications" tab
+
+* Click the "Add" tab at the bottom
+
+* Select "Add an application my organization is developing"
+
+* Give it a name, sign-on url and app-id URI.
+  - These are largely irrelevant for dev purposes where you're just looking for a set of credentials. Our convention has been to name them "[app] [username] Dev", with a URI http://[app]-[username]-dev for both the sign-on url and app-id URI.
+  - Remember the name you choose. You will need it in part 2 below.
+
+* After creation, select the "configure" tab, and scroll down.
+  - Note your client ID. Copy and paste that somewhere.
+  - Where it says "keys" select 1 year or 2 years (your choice), but don't save anything just yet.
+  - At the bottom where it says "permissions to other applications" click "add application", and select "Windows Azure Service Management". Once added, click the "delegated permissions" drop down and select "Access Azure Service Management as Organization".
+
+* Click save, and scroll up to the "keys" section again. **MAKE NOTE OF YOUR CLIENT ID AT THIS POINT**. Copy and paste that somewhere, as well as your client ID.
+
+#### Part 2: The New Portal
+
+With your service principal created and credentials established, you'll then need to give it access to V2 resources.
+
+* Log into the new portal at http://portal.azure.com
+
+* Select the "subscriptions" resource and then select the appropriate subscription.
+  - Alternatively, select a specific resource group name if you don't want subscription-wide access.
+
+* Select the "access" tab (right side, looks like a people icon). You should see a list of users.
+
+* Click the "add" button.
+  - Add a role. Typically the "contributor" role is what we select, but YMMV.
+  - Add the user you created in Part 1 above. The username is the same as the "name" that you selected in part 1. In practice, you may need to use the filter here to find it easily.
+
+### Powershell
+
+TODO: Add this
+
+### References
+
+https://azure.microsoft.com/en-us/documentation/articles/resource-group-create-service-principal-portal/
