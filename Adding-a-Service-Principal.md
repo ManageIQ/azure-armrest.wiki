@@ -29,6 +29,7 @@ Here we'll create a service principal that will generate the credentials you nee
   - At the bottom where it says "permissions to other applications" click "add application", and select "Windows Azure Service Management". Once added, click the "delegated permissions" drop down and select "Access Azure Service Management as Organization".
 
 * Click save, and scroll up to the "keys" section again. **MAKE NOTE OF YOUR CLIENT KEY AT THIS POINT**. Copy and paste that somewhere, as well as your client ID.
+  - If you forget, no worries. You'll just need to come back here and generate a new one.
 
 #### Part 2: The New Portal
 
