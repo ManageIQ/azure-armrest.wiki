@@ -52,4 +52,6 @@ TODO: Add this
 
 ### References
 
+http://www.videoqe.com/videogallery/configure-azure-active-directory-application/
+
 https://azure.microsoft.com/en-us/documentation/articles/resource-group-create-service-principal-portal/
