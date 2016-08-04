@@ -15,18 +15,19 @@ At the moment, the azure-armrest gem requires a service account. That means you'
      # Or, require 'azure/armrest' - either one will work.
     require 'azure-armrest'
 
-    conf = Azure::Armrest::ArmrestService.configure(
+    # For versions older than 0.3.0 use Azure::Armrest::ArmrestService.configure
+    conf = Azure::Armrest::Configuration.new(
       :tenant_id       => "xxxxxxxxx",
       :client_id       => "yyyyyyyyy",
       :client_key      => "zzzzzzzzz",
-      :subscription_id => "abcd1234xyz" # Optional
+      :subscription_id => "abcd1234xyz"
     )
 
-Note that you are not obligated to provide a subscription ID. However, if you do not, the gem will use the first enabled subscription ID it finds for your credentials.
+*Note that versions of this gem older than 0.3.0 did not obligate you to provide a subscription ID and would use the first enabled subscription ID it found for your credentials. However, since 0.3.0, the subscription ID is both mandatory and validated internally.*
 
-You may also specify a resource_group identifier. If provided, all resource group based services will use that group for all methods by default. Otherwise, you must specify the resource group for most methods.
+You may also specify a *resource_group* identifier. If provided, all resource group based services will use that group for all methods by default. Otherwise, you must specify the resource group for most methods.
 
-Now that you have a configuration object, you can pass it to the various "Service" classes. These are basically organized and modeled after the Windows API.
+Now that you have a configuration object, you can pass it to the various "Service" classes. These are basically organized and modeled after the Azure REST API.
 
     vms = Azure::Armrest::VirtualMachineService.new(conf)
     sas = Azure::Armrest::StorageAccountService.new(conf)
