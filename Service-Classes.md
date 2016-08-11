@@ -10,9 +10,13 @@ All classes fall under the Azure::Armrest namespace.
 * AvailabilitySetService
 * Insights::AlertService
 * Insights::EventService
+* Network::InboundNatService
 * Network::IpAddressService
+* Network::LoadBalancerService
 * Network::NetworkInterfaceService
 * Network::NetworkSecurityGroupService
+* Network::RouteService
+* Network::RouteTableService
 * Network::SecurityRuleService
 * Network::SubnetService
 * Network::VirtualNetworkService
