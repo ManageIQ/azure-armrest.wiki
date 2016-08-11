@@ -76,7 +76,7 @@ end
 
 #### List All
 
-The list_all method is similar to the list method, but returns a list of model objects for all instances in all resource groups for the current subscription.
+The list_all method is similar to the list method, but returns a list of model objects for all instances in all resource groups for the current subscription. You can also apply a filter for the results as an optional argument.
 
 ```
 # Example:
@@ -86,6 +86,9 @@ vns = Azure::Armrest::Network::VirtualNetworkService.new(conf)
 vns.list_all.each do |vn|
   p vn
 end
+
+# With a filter
+vns.list_all(:location => "eastus"){ |vn| p vn }
 ```
 
 ### Subservices
