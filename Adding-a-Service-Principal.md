@@ -50,8 +50,11 @@ With your service principal created and credentials established, you'll then nee
 
 1. Login-AzureRmAccount
   - Then sign in with your browser
-2. $azureApp = New-AzureRmADApplication -DisplayName "ORG USERID DEV" -HomePage "https://org-userid-dev" -IdentifierUris "https://org-userid-dev" -Password "xxxxx"
-  - The password is optional
+2. $azureApp = New-AzureRmADApplication  
+      -DisplayName "ORG USERID DEV"  
+      -HomePage "https://org-userid-dev"  
+      -IdentifierUris "https://org-userid-dev"  
+      -Password "xxxxx" # optional
 4. New-AzureRmADServicePrincipal -ApplicationId $azureApp.ApplicationId
 5. New-AzureRmRoleAssignment -RoleDefinitionName Contributor -ServicePrincipalName $azureApp.applicationId
 
