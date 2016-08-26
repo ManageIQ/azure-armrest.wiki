@@ -69,7 +69,7 @@ $sub.SubscriptionId # Subscription ID
 $sub.TenantId       # Tenant ID  
 $pri.ApplicationId  # Client ID  
 
-# TODO: How to get client key
+TODO: How to get client key
 
 ### References
 
