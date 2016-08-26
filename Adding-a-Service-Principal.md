@@ -56,7 +56,9 @@ With your service principal created and credentials established, you'll then nee
       -IdentifierUris "https://org-userid-dev"  
       -Password "xxxxx" # optional
 4. New-AzureRmADServicePrincipal -ApplicationId $azureApp.ApplicationId
-5. New-AzureRmRoleAssignment -RoleDefinitionName Contributor -ServicePrincipalName $azureApp.applicationId
+5. New-AzureRmRoleAssignment  
+    -RoleDefinitionName Contributor  
+    -ServicePrincipalName $azureApp.applicationId
 
 # Get information you need
 
