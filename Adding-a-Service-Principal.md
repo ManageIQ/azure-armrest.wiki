@@ -62,12 +62,12 @@ With your service principal created and credentials established, you'll then nee
 
 # Get information you need
 
-$principal    = Get-AzureRmADServicePrincipal -ServicePrincipalName "https://org-userid-dev"
+$principal    = Get-AzureRmADServicePrincipal -ServicePrincipalName "https://org-userid-dev"  
 $subscription = Get-AzureRmSubscription -SubscriptionId xxx-yyy
 
-$subscription.SubscriptionId # Subscription ID
-$subscription.TenantId       # Tenant ID
-$principal.ApplicationId     # Client ID
+$subscription.SubscriptionId # Subscription ID  
+$subscription.TenantId       # Tenant ID  
+$principal.ApplicationId     # Client ID  
 
 ### References
 
