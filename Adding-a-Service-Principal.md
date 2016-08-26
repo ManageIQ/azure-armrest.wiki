@@ -60,14 +60,16 @@ With your service principal created and credentials established, you'll then nee
     -RoleDefinitionName Contributor  
     -ServicePrincipalName $azureApp.applicationId
 
-# Get information you need
+Then to get the credential information you need:
 
-$principal    = Get-AzureRmADServicePrincipal -ServicePrincipalName "https://org-userid-dev"  
-$subscription = Get-AzureRmSubscription -SubscriptionId xxx-yyy
+$pri = Get-AzureRmADServicePrincipal -ServicePrincipalName "https://org-userid-dev"  
+$sub = Get-AzureRmSubscription -SubscriptionId xxx-yyy
 
-$subscription.SubscriptionId # Subscription ID  
-$subscription.TenantId       # Tenant ID  
-$principal.ApplicationId     # Client ID  
+$sub.SubscriptionId # Subscription ID  
+$sub.TenantId       # Tenant ID  
+$pri.ApplicationId  # Client ID  
+
+# TODO: How to get client key
 
 ### References
 
