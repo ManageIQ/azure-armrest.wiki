@@ -25,12 +25,12 @@ p storage_account.blobs(some_container, key)
 #### Create a Storage Account
 ```
 sas = Azure::Armrest::StorageAccountService.new(conf)
-sas.api_version = '2015-06-15'
 
 options = {
-  :location   => 'West US',
-  :properties => {:accountType => 'Standard_LRS'},
-  :tags       => {:my_company => true}
+  :location => "Central US",
+  :tags     => {:redhat => true},
+  :sku      => {:name => "Standard_LRS"},
+  :kind     => "Storage"
 }
 
 sas.create('mystorage', group, options)
