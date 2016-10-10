@@ -91,6 +91,8 @@ end
 vns.list_all(:location => "eastus"){ |vn| p vn }
 ```
 
+Both the `list` and `list_all` methods will automatically use continuation tokens, if present, to gather all data.
+
 ### Subservices
 
 The ResourceGroupBasedSubservice class is a subclass of ResourceGroupBasedService class. It is also an abstract class meant to be subclassed by "nested" resource service classes, such as the Network::SubnetService class.
