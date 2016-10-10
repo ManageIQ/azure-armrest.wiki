@@ -37,7 +37,7 @@ See [StorageAccounts](https://github.com/ManageIQ/azure-armrest/wiki/Storage-Acc
 
 ### Pretty Printing Models
 
-Your models may contain a lot of information, and will be difficult to read if you just call .inspect on them. We recommend using the awesome_print gem with an indent of -2.
+Your models may contain a lot of information that may be difficult to visualize. This library does implement `pretty_print` if you're happy with just using the 'pp' library. However, we recommend using the awesome_print gem with an indent of -2 because it gives nicer output.
 ```
 # In your $HOME/.aprc file
 AwesomePrint.defaults = {
