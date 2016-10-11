@@ -229,7 +229,7 @@ VM Name: your_vm_name
 
 If you look at the new portal, you can edit the "Monitoring" graph below the name of the VM, and you will see a list of items that corresponds to the metric names that the azure-armrest gem provides. This is nice for lining up what you see with our gem vs what Microsoft is showing you with a graphical interface.
 
-# Another Way to View Metrics
+# Another Way to Get Metrics Types
 
 Diagnostics storage is treated as a VM extension, and as such information about diagnostics can be gathered from the VM extension information itself. This information is base64 encoded, and stored in XML format. It is up to you to parse it.
 
@@ -243,6 +243,22 @@ vm = vms.get(vm_name, rgroup)
 vm.resources.each do |r|
   p Base64.decode64(r.properties.settings.xml_cfg)
 end
+
+# Example output
+<?xml version="1.0" encoding="UTF-8"?>
+<WadCfg>
+  <DiagnosticMonitorConfiguration overallQuotaInMB="4096">
+    <DiagnosticInfrastructureLogs scheduledTransferPeriod="PT1M" scheduledTransferLogLevelFilter="Warning" />
+    <PerformanceCounters scheduledTransferPeriod="PT1M">
+      <PerformanceCounterConfiguration counterSpecifier="\Memory\AvailableMemory" sampleRate="PT15S" unit="Bytes">
+        <annotation displayName="Memory available" locale="en-us" />
+      </PerformanceCounterConfiguration>
+      <PerformanceCounterConfiguration counterSpecifier="\Memory\PercentAvailableMemory" sampleRate="PT15S" unit="Percent">
+        <annotation displayName="Mem. percent available" locale="en-us" />
+      </PerformanceCounterConfiguration>
+
+    ...and so on
+```
 
 # Further Reading
 
