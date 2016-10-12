@@ -33,6 +33,7 @@ options = {
   :kind     => "Storage"
 }
 
+# Note that your storage account name must be unique across all of your subscriptions.
 sas.create('mystorage', group, options)
 ```
 
