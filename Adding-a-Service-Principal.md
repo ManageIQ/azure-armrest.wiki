@@ -1,6 +1,35 @@
 ## Adding a Service Principal in Azure
 
-### Using the Portals
+Note that the information below assumes that you have the proper permissions to complete the various tasks that are laid out here.
+
+### Using just the New Portal
+
+*Note that the AD support in the new portal is still in preview at the time this has been written. You may encounter bugs.*
+
+* Login to portal.azure.com and select the "Azure Active Directory" resource. Then click "App Registrations", and then click the "Add" button at the top.
+
+* Fill out the form and give it a name and sign-on URL.
+  - These are largely irrelevant for dev purposes where you're just looking for a set of credentials. Our convention has been to name them "[app] [username] Dev", with a URI `http://[app]-[username]-dev` for both the sign-on url and app-id URI.
+
+* Select the application you just created (go back to App Registrations if necessary). Note the "Application ID". This is your client ID.
+
+* Once you're viewing the registered app, click the "Settings" tab at the top. Click the "Keys" option. Give it a name (any name will do), select a duration, and click save.
+  - Be sure to copy and paste the key somewhere. You will not see it again once you leave that screen.
+
+* Back in "Settings", click the "Required Permissions" tab, then "Add", then "Windows Service Management API". Press the "Select" button at the bottom, and check the "Delegated Permissions" checkbox and hit "Select" again, then "Done".
+
+* Select the "subscriptions" resource and then select the appropriate subscription.
+  - Alternatively, select a specific resource group name if you don't want subscription-wide access.
+
+* Select the "access" tab (right side, looks like a people icon). You should see a list of users.
+
+* Click the "add" button.
+  - Add a role. Typically the "contributor" role is what we select, but YMMV.
+  - Add the user you created in Part 1 above. The username is the same as the "name" that you selected in part 1. In practice, you may need to use the filter here to find it easily.
+
+You are done.
+
+### Using the Portals (old way)
 
 #### Part 1 - The Classic Portal
 
