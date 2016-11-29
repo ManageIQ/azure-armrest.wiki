@@ -11,6 +11,7 @@ All classes fall under the Azure::Armrest namespace.
 * Insights::AlertService
 * Insights::DiagnosticsService
 * Insights::EventService
+* Insights::MetricsService
 * Network::InboundNatService
 * Network::IpAddressService
 * Network::LoadBalancerService
