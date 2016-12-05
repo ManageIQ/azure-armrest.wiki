@@ -107,3 +107,5 @@ http://www.videoqe.com/videogallery/configure-azure-active-directory-application
 https://azure.microsoft.com/en-us/documentation/articles/resource-group-create-service-principal-portal/
 
 https://azure.microsoft.com/en-us/documentation/articles/resource-group-authenticate-service-principal/
+
+https://sabin.io/blog/adding-an-azure-active-directory-application-and-key-using-powershell/
