@@ -25,7 +25,7 @@ At the moment, the azure-armrest gem requires a service account. That means you'
 
 *Note that versions of this gem older than 0.3.0 did not obligate you to provide a subscription ID and would use the first enabled subscription ID it found for your credentials. In version 0.3.x, the subscription ID is both mandatory and validated internally. As of version 0.4.x, the subscription ID is optional within the Configuration constructor, but its presence is required for almost all Service classes.*
 
-You may also specify a *resource_group* identifier. If provided, all resource group based services will use that group for all methods by default. Otherwise, you must specify the resource group for most methods.
+You may also specify a `:resource_group` identifier. If provided, all resource group based services will use that group for all methods by default. Otherwise, you must specify the resource group for most methods.
 
 As of 0.5.0 you can also specify an `:environment` to the constructor. At this time there are two supported environments - Environment::Public and Environment::USGovernment. More will eventually be added.
 
