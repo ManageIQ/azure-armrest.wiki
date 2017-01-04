@@ -1,3 +1,7 @@
+### Insights
+
+Insights is a generic Azure umbrella term that refers to various diagnostic and performance data for your cloud.
+
 ### Enabling Insights
 
 You must first register the Microsoft.Insights provider in order to collect insights information, such as metrics or events. Using the Azure CLI you can get a list of providers like so:
