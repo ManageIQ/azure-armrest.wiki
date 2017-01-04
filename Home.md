@@ -21,6 +21,6 @@ The azure-armrest gem is a Ruby interface for interfacing with the Microsoft Azu
 * [Provisioning From A Snapshot](https://github.com/ManageIQ/azure-armrest/wiki/Provisioning-a-VM-from-a-Snapshot)
 * [Provisioning From the Marketplace](https://github.com/ManageIQ/azure-armrest/wiki/Provisioning-a-VM-from-scratch-using-the-Azure-Marketplace)
 
-[Insights](https://github.com/ManageIQ/azure-armrest/wiki/Insights) (aka Metrics)
+[Insights](https://github.com/ManageIQ/azure-armrest/wiki/Insights) (Metrics, Events, Alerts)
 
 [Debugging](https://github.com/ManageIQ/azure-armrest/wiki/Debugging)
