@@ -85,7 +85,7 @@ When you delete a VM in Azure it does NOT delete the associated resources. Any N
 
 While this approach is safe, it is often not pragmatic. Manually implementing a custom method yourself to do this can be error prone because resources must be deleted in a specific order, and because delete operations are asynchronous, meaning it's easy to get yourself bogged down in race conditions.
 
-Fortunately, the azure-armrest gem provides a method for your convenience that will automatically delete the associated resources of your choice. It automatically handles handles asynchronous deletions, and deletes resources in a particular order.
+Fortunately, the azure-armrest gem provides a method for your convenience that will automatically delete the associated resources of your choice. It automatically handles asynchronous deletions, and deletes resources in a particular order.
 
 Below is some sample code showing you the types of resources that you can select, and their defaults.
 
