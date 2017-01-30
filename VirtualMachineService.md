@@ -79,6 +79,26 @@ vms.restart('some_vm', 'some_group')
 
 Note that all power operations are asynchronous. It is up to you to poll them if you need to check their status.
 
+#### Deleting associated resources
+
+When you delete a VM in Azure it does NOT delete the associated resources. Any NIC's, storage accounts, virtual files, etc, remain afterwards. Unfortunately, neither the portal nor the CLI provide a way to automatically delete associated resources. This is a conservative approach by Microsoft, in that they do not want to make any assumptions about how you use your resources, since you may want to re-use those resources for other virtual machines.
+
+While this approach is safe, it is often not pragmatic. Manually implementing a custom method yourself to do this can be error prone because resources must be deleted in a specific order, and because delete operations are asynchronous, meaning it's easy to get yourself bogged down in race conditions.
+
+Fortunately, the azure-armrest gem provides a method for your convenience that will automatically delete the associated resources of your choice. It automatically handles handles asynchronous deletions, and deletes resources in a particular order.
+
+Below is some sample code showing you the types of resources that you can select, and their defaults.
+
+    vms.delete_associated_resources(
+       :network_interfaces      => true,  # NIC
+       :ip_addresses            => true,  # PublicIP
+       :os_disk                 => true,  # The underlying .vhd file
+       :network_security_groups => false, # The associated network security group(s)
+       :storage_account         => false  # The entire storage account
+    )
+
+Note that some resources may be attached to multiple resources. As a rule, an attempt to delete a resource that is still associated with another resource, will cause a failure from Azure. So, you needn't worry about accidentally deleting a storage account, for example, that was serving as the storage for other virtual machines. It will simply fail, and a warning will be sent to your log (or stdout).
+
 #### Additional Information
 
 * [Provisioning a VM from a Snapshot](https://github.com/ManageIQ/azure-armrest/wiki/Provisioning-a-VM-from-a-Snapshot) for creating a VM from a snapshot.
