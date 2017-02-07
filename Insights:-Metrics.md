@@ -12,7 +12,7 @@ In September 2016, Azure updated the metrics API provides a single cross-platfor
 
 *Caveat*: Although this approach is easier and cross-platform, fewer metrics are available overall, so you may still need to use the older approach if you need specific information that isn't provided by the smaller definition list. More on that in a bit.
 
-To see a list of the new metrics definitions, call the :list_definitions method with a resource id:
+To see a list of the new metrics definitions, call the `:list_definitions` method with a resource id:
 
     conf = Azure::Armrest::ArmrestService.configure(<credentials>)
     mets = Azure::Armrest::Insights::MetricsService.new(conf)
