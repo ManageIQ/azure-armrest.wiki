@@ -35,3 +35,10 @@ All classes fall under the Azure::Armrest namespace.
 * VirtualMachineImageService
 * VirtualMachineService
 
+### Role Based Services
+
+The following service classes are role-based service classes. They are subclassed from a common parent. Their methods are somewhat different than a subclass of ResourceGroupBasedService because they are scoped at three possible levels: subscription, resource group or resource ID.
+
+* RoleService
+* Role::DefinitionService
+* Role::AssignmentService
