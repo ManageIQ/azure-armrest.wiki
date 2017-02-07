@@ -8,7 +8,7 @@ To get metadata about the metrics information itself, you can use the Azure::Ins
 
 ### The New Way
 
-In September 2016, Azure updated the metrics API provides a single cross-platform set of metrics definitions. It also makes accessing metrics much simpler because you no longer need to access storage accounts and parse out information.
+In September 2016, Azure updated the metrics API provides a single cross-platform set of metrics definitions. It also makes accessing metrics much simpler because you no longer need to access storage accounts and parse out information. This is now supported as of azure-armrest 0.6.0.
 
 *Caveat*: Although this approach is easier and cross-platform, fewer metrics are available overall, so you may still need to use the older approach if you need specific information that isn't provided by the smaller definition list. More on that in a bit.
 
@@ -23,6 +23,9 @@ To see a list of the new metrics definitions, call the :list_definitions method 
 
     def1 = mets.list_definitions(vm1.id)
     def2 = mets.list_definitions(vm2.id)
+
+    pp definitions1.map{ |d| d.name.value }
+    pp definitions2.map{ |d| d.name.value }
 
 If you inspect the names of each definition list, you will find that they are the same for both the Linux and the Windows VM:
 
