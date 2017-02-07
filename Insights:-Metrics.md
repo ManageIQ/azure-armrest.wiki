@@ -24,8 +24,8 @@ To see a list of the new metrics definitions, call the :list_definitions method 
     def1 = mets.list_definitions(vm1.id)
     def2 = mets.list_definitions(vm2.id)
 
-    pp definitions1.map{ |d| d.name.value }
-    pp definitions2.map{ |d| d.name.value }
+    pp def1.map{ |d| d.name.value }
+    pp def2.map{ |d| d.name.value }
 
 If you inspect the names of each definition list, you will find that they are the same for both the Linux and the Windows VM:
 
