@@ -12,7 +12,7 @@ In September 2016, Azure updated the metrics API provides a single cross-platfor
 
 *Caveat*: Although this approach is easier and cross-platform, fewer metrics are available overall, so you may still need to use the older approach if you need specific information that isn't provided by the smaller definition list. More on that in a bit.
 
-To see a list of the new metrics definitions, call the `:list_definitions` method with a resource id:
+To see a list of the new metrics definitions, call the `:list_definitions` method with a resource object or resource ID:
 
     conf = Azure::Armrest::ArmrestService.configure(<credentials>)
     mets = Azure::Armrest::Insights::MetricsService.new(conf)
@@ -21,8 +21,8 @@ To see a list of the new metrics definitions, call the `:list_definitions` metho
     vm1  = vms.get(linuxvm, rgroup)
     vm2  = vms.get(windowsvm, rgroup)
 
-    def1 = mets.list_definitions(vm1.id)
-    def2 = mets.list_definitions(vm2.id)
+    def1 = mets.list_definitions(vm1.id) # or just vm1
+    def2 = mets.list_definitions(vm2.id) # or just vm2
 
     pp def1.map{ |d| d.name.value }
     pp def2.map{ |d| d.name.value }
@@ -36,6 +36,17 @@ If you inspect the names of each definition list, you will find that they are th
     [4] "Disk Write Bytes",
     [5] "Disk Read Operations/Sec",
     [6] "Disk Write Operations/Sec"
+
+Now that we know the names of the metrics definitions, we can get at the metrics that we want using the `:list_metrics` method. Although a filter isn't strictly necessary, it is generally highly recommended in order to limit the amount of information that you will retrieve per call.
+
+    filter = "(name.value eq 'Percentage CPU' or name.value eq 'Disk Read Bytes') "
+    filter << "and startTime eq 2017-02-01 and endTime eq 2017-02-03"
+
+    metrics = mets.list_metrics(vm1, filter) # or vm1.id
+
+And that's it! No need to mess with storage accounts!
+
+As mentioned above, however, there are far fewer metrics definitions using this approach. It is quite possible that you need information that is provided by the older definitions list, in which case you will need to use the older approach to getting metrics.
 
 ### The Old Way
 
