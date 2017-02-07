@@ -6,6 +6,36 @@ You will probably want to collect metrics on your various resources within Azure
 
 To get metadata about the metrics information itself, you can use the Azure::Insights::MetricsService class. You must know the namespace provider and type of resource that you're using, as well as the resource name and resource group.
 
+### The New Way
+
+In September 2016, Azure updated the metrics API provides a single cross-platform set of metrics definitions. It also makes accessing metrics much simpler because you no longer need to access storage accounts and parse out information.
+
+*Caveat*: Although this approach is easier and cross-platform, fewer metrics are available overall, so you may still need to use the older approach if you need specific information that isn't provided by the smaller definition list. More on that in a bit.
+
+To see a list of the new metrics definitions, call the :list_definitions method with a resource id:
+
+    conf = Azure::Armrest::ArmrestService.configure(<credentials>)
+    mets = Azure::Armrest::Insights::MetricsService.new(conf)
+    mets = Azure::Armrest::Insights::MetricsService.new(conf)
+
+    vm1  = vms.get(linuxvm, rgroup)
+    vm2  = vms.get(windowsvm, rgroup)
+
+    def1 = mets.list_definitions(vm1.id)
+    def2 = mets.list_definitions(vm2.id)
+
+If you inspect the names of each definition list, you will find that they are the same for both the Linux and the Windows VM:
+
+    [0] "Percentage CPU",
+    [1] "Network In",
+    [2] "Network Out",
+    [3] "Disk Read Bytes",
+    [4] "Disk Write Bytes",
+    [5] "Disk Read Operations/Sec",
+    [6] "Disk Write Operations/Sec"
+
+### The Old Way
+
 If you are unfamiliar with the available namespace providers and resource types, please see the `ArmrestService#providers` or `ArmrestService#provider_info` methods.
 
 Below is a sample program that looks for metrics for available memory on a particular virtual machine.
