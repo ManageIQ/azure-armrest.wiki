@@ -16,7 +16,6 @@ To see a list of the new metrics definitions, call the `:list_definitions` metho
 
     conf = Azure::Armrest::ArmrestService.configure(<credentials>)
     mets = Azure::Armrest::Insights::MetricsService.new(conf)
-    mets = Azure::Armrest::Insights::MetricsService.new(conf)
 
     vm1  = vms.get(linuxvm, rgroup)
     vm2  = vms.get(windowsvm, rgroup)
