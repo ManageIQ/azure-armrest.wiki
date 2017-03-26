@@ -1,4 +1,4 @@
-Almost all Service classes return corresponding model objects for the returned results. For example, the various methods of the VirtualMachineService class return VirtualMachine objects. These are wrapper classes that convert the raw JSON into a bonafide Ruby object.
+Almost all Service classes return corresponding model objects for the returned results of their methods. For example, the various methods of the VirtualMachineService class return VirtualMachine objects. These are wrapper classes that convert the raw JSON into a bonafide Ruby object.
 
 The JSON hash keys become available as methods, so you no longer need to use hash keys to reference the various properties, though both approaches are valid.
 
