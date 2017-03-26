@@ -8,7 +8,7 @@ To get metadata about the metrics information itself, you can use the Azure::Ins
 
 ### The New Way
 
-In September 2016, Azure updated the metrics API provides a single cross-platform set of metrics definitions. It also makes accessing metrics much simpler because you no longer need to access storage accounts and parse out information. This is now supported as of azure-armrest 0.6.0.
+In September 2016, Azure updated the metrics API to provide a single cross-platform set of metrics definitions. It also makes accessing metrics much simpler because you no longer need to access storage accounts and parse out information. This is now supported as of azure-armrest 0.6.0.
 
 *Caveat*: Although this approach is easier and cross-platform, fewer metrics are available overall, so you may still need to use the older approach if you need specific information that isn't provided by the smaller definition list. More on that in a bit.
 
