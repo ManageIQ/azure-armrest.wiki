@@ -1,6 +1,6 @@
 ### List of Service Classes
 
-The azure-armrest gem contains a series of "Service" classes that wrap various Azure resources. Most Service classes are descendants of a class called ResourceGroupBasedService, which provides a common set of methods for its subclasses.
+The azure-armrest gem contains a series of "Service" classes that wrap various Azure resources. Most Service classes are descendants of a class called `ResourceGroupBasedService`, which provides a common set of methods for its subclasses.
 
 [Common Service Class Methods](https://github.com/ManageIQ/azure-armrest/wiki/Common-Resource-Group-Based-Service-Methods)
 
@@ -40,7 +40,7 @@ All classes fall under the Azure::Armrest namespace.
 
 ### Role Based Services
 
-The following service classes are role-based service classes. They are subclassed from a common parent. Their methods are somewhat different than a subclass of ResourceGroupBasedService because they are scoped at three possible levels: subscription, resource group or resource ID.
+The following service classes are role-based service classes. They are subclassed from a common parent. Their methods are somewhat different than a subclass of `ResourceGroupBasedService` because they are scoped at three possible levels: subscription, resource group or resource ID.
 
 * RoleService
 * Role::DefinitionService
