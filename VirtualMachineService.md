@@ -97,7 +97,7 @@ Below is some sample code showing you the types of resources that you can select
        :storage_account         => false  # The entire storage account
     )
 
-Note that some resources may be attached to multiple resources. As a rule, an attempt to delete a resource that is still associated with another resource, will cause a failure from Azure. So, you needn't worry about accidentally deleting a storage account, for example, that was serving as the storage for other virtual machines. It will simply fail, and a warning will be sent to your log (or stdout).
+Note that a resource may be attached to multiple types of other resources. As a rule, an attempt to delete a resource that is still associated with another resource will cause a failure from Azure. So, you needn't worry about accidentally deleting a storage account, for example, that was serving as the storage for other virtual machines. It will simply fail, and a warning will be sent to your log (or stdout).
 
 #### Additional Information
 
