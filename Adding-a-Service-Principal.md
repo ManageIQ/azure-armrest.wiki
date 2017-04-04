@@ -4,8 +4,6 @@ Note that the information below assumes that you have the proper permissions to 
 
 ### Using just the New Portal
 
-*Note that the AD support in the new portal is still in preview at the time this has been written. You may encounter bugs.*
-
 * Login to portal.azure.com and select the "Azure Active Directory" resource. Then click "App Registrations", and then click the "Add" button at the top.
 
 * Fill out the form and give it a name and sign-on URL.
