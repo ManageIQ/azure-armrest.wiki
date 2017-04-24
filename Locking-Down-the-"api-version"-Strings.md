@@ -36,7 +36,7 @@ This can be problematic for you because we autogenerate models and methods based
 
 ## What you should do
 
-For larger applications we recommend locking down your api-version strings internally. Typically you will want to store these in an external configuration file that you can then load. If you ever want to update the api-version string, you would just alter your configuration file.
+For larger applications we recommend locking down your api-version strings internally. Typically you will want to store these in an external configuration file which you can then load. If you ever want to update the api-version string, you would just alter your configuration file.
 
 You can set the api_version attribute on any service class like so:
 
