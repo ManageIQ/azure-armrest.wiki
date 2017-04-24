@@ -28,7 +28,7 @@ In the output you will see something like this:
 
 ## What the azure-armrest gem does
 
-Internally the azure-armrest gem automatically looks for and sets the `:api_version` attribute to the most recent non-preview date. If it cannot find a non-preview date, it uses the most recent preview date.
+Internally the azure-armrest gem automatically looks for and sets the relevant `:api_version` attribute for each service class to the most recent non-preview date. If it cannot find a non-preview date, it uses the most recent preview date.
 
 Normally this is fine. However, from time to time Microsoft updates the API to generate different output. Sometimes it changes the format, sometimes it adds data, and sometimes it removes data. Typically, removed data must then be acquired via a different type of request.
 
