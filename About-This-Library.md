@@ -8,7 +8,7 @@ The following libraries are required to use this gem:
 
 * json
 * rest-client
-* cache_method
+* memoist
 * azure-signature
 * activesupport
 * nokogiri
