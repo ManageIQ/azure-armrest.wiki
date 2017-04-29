@@ -1,4 +1,4 @@
-The ResourceGroupBasedService class serves as an abstract base class from which most current and future service classes are subclassed. It provides a common set of methods, and handles all the REST url generation and method calling internally so that its subclasses don't have to.
+The `ResourceGroupBasedService` class serves as an abstract base class from which most current and future service classes are subclassed. It provides a common set of methods, and handles all the REST url generation and method calling internally so that its subclasses don't have to.
 
 The common set of methods are:
 
