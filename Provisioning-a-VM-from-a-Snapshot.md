@@ -64,6 +64,8 @@ vm.create('testprov1', 'your_group', options)
 
 The name and location are mandatory, as is the information under :osProfile, and the :networkProfile. Here we used the NIC that we retrieved earlier. As a best practice, the :name should match the first part of the target VHD name so that it's easy to identify which VM is associated with which VHD.
 
+Quick Aside: As of version 0.8.2, you no longer have to camelcase the keys yourself. You can now pass either `:os_profile` or `:osProfile`, for example.
+
 The possibilities for the :vmSize option under :hardwareProfile can be found using the VirtualMachineService#series method. Or, you can just lookup the information online to find out what is currently available from MS. Here we use 'Standard_A0', which is the smallest configuration possible.
 
 Under the :osDisk parameter, the :createOption of "FromImage" let's Azure know that you're creating a VM from an image. If you were attaching an existing VHD to a VM, you would use "Attach" here instead (and other options would be different).  The :image option is the source image, and the :vhd option is the target image that will be generated.
