@@ -31,7 +31,10 @@ Note that this support is largely relegated to information gathering only. You c
 
 #### Some Features of Note
 
+The following are just a few reasons why you might want to use this library over manual handling or even the azure-sdk from Microsoft:
+
 * Automatic retry handling on 409 (conflict), 429 (ratelimit) or various 50x (server side) errors.
 * Ability to delete associated resources when deleting a VM.
 * Ability to easily specify an environment, such as US Gov, China or Germany, without having to manually handle endpoints.
 * Special methods for automatically handling raw blobs.
+* Ability to retrieve information for any given resource by ID.
