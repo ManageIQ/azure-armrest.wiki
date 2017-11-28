@@ -8,6 +8,7 @@ All classes fall under the Azure::Armrest namespace.
 
 * ArmrestService
 * AvailabilitySetService
+* Billing::UsageService
 * HDInsight::HDInsightApplicationService
 * HDInsight::HDInsightClusterService
 * Insights::AlertService
