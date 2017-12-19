@@ -19,7 +19,7 @@ Note that the information below assumes that you have the proper permissions to 
 * Select the "subscriptions" resource and then select the appropriate subscription.
   - Alternatively, select a specific resource group name if you don't want subscription-wide access.
 
-* Select the "access" tab (right side, looks like a people icon). You should see a list of users.
+* Select the "access" tab (right side, looks like a people icon), or the "Access Control" option. You should then see a list of users.
 
 * Click the "add" button.
   - Add a role. Typically the "contributor" role is what we select, but YMMV.
