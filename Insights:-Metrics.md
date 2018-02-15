@@ -36,6 +36,8 @@ If you inspect the names of each definition list, you will find that they are th
     [5] "Disk Read Operations/Sec",
     [6] "Disk Write Operations/Sec"
 
+Newer API versions add "CPU Credits Remaining" and "CPU Credits Consumed" as well.
+
 Now that we know the names of the metrics definitions, we can get at the metrics that we want using the `:list_metrics` method. Although a filter isn't strictly necessary, it is generally highly recommended in order to limit the amount of information that you will retrieve per call.
 
     filter = "(name.value eq 'Percentage CPU' or name.value eq 'Disk Read Bytes') "
