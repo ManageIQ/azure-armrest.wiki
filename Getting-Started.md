@@ -39,3 +39,11 @@ Now that you have a configuration object, you can pass it to the various "Servic
 You can specify an HTTP proxy in the configure method if necessary setting the :proxy key in the ArmrestService.configure method. By default it will use your 'http_proxy' environment variable, if set.
 
 Because storage account models make their own requests for blobs, tables and files, you may need to set the proxy on those objects separately. They also use your 'http_proxy' environment variable, if set.
+
+### Using Application Credentials with the CLI
+
+If you've registered your app, but would rather use the CLI than the azure-armrest gem, you can use them to login like so:
+
+`az login --service-principal -u <dev_url> -t <tenant_id> -p <client_key>`
+
+Where `dev_url` is the URL that you registered when you created your application, and `client_key` was they key you created during the registration process.
