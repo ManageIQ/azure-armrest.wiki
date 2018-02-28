@@ -4,7 +4,7 @@ Note that the information below assumes that you have the proper permissions to 
 
 ### Using just the New Portal
 
-* Login to portal.azure.com and select the "Azure Active Directory" resource. Then click "App Registrations", and then click the "Add" button at the top.
+* Login to portal.azure.com and select the "Azure Active Directory" resource. Then click "App Registrations", and then click the "Add" (or "New App Registration") button at the top.
 
 * Fill out the form and give it a name and sign-on URL.
   - These are largely irrelevant for dev purposes where you're just looking for a set of credentials. Our convention has been to name them "[app] [username] Dev", with a URI `http://[app]-[username]-dev` for both the sign-on url and app-id URI.
