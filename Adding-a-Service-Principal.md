@@ -98,6 +98,14 @@ $pri.ApplicationId  # Client ID
 
 TODO: How to get client key
 
+### Troubleshooting
+
+If you've setup the service principal, but `az login` gives you an error with "Application with identifier 'http://your_app' was not found in the directory", then you will need to edit the manifest for the application.
+
+Find the application in the active directory, then click "Manifest" and look for a property called `identifierUris`. If you don't see `http://your_app`, then add it there and make sure it's the first entry (if there's something else there already). Then save it.
+
+I do not know how this happens sometimes, but the fix is relatively painless.
+
 ### References
 
 http://www.videoqe.com/videogallery/configure-azure-active-directory-application/
