@@ -2,6 +2,8 @@
 
 An Azure "environment" is just a collection of endpoints that Azure uses to collect various pieces of information. The environment that you need depends on your credentials, which in turn can depend on your region. Or, in some cases, whether or not you work for a government entity.
 
+Different environments typically have different sets of supported features. Please check the Azure documentation on each environment for details.
+
 ### Available Environments
 
 The azure-armrest gem defines an `Azure::Armrest::Environment` class that you can use to create the environment that you need. As of azure-armrest 0.9.9, there are three available environments that are baked into the gem already.
