@@ -27,7 +27,9 @@ At the moment, the azure-armrest gem requires a service account. That means you'
 
 You may also specify a `:resource_group` identifier. If provided, all resource group based services will use that group for all methods by default. Otherwise, you must specify the resource group for most methods.
 
-As of 0.5.0 you can also specify an `:environment` to the constructor. At this time there are two supported environments out of the box - Environment::Public and Environment::USGovernment. More will eventually be added, but you can also construct your own.
+As of 0.5.0 you can also specify an `:environment` to the constructor:
+
+[Environments](https://github.com/ManageIQ/azure-armrest/wiki/Environments)
 
 Now that you have a configuration object, you can pass it to the various "Service" classes. These are basically organized and modeled after the Azure REST API.
 
