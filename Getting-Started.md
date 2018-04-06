@@ -46,6 +46,6 @@ Because storage account models make their own requests for blobs, tables and fil
 
 If you've registered your app, but would rather use the CLI than the azure-armrest gem, you can use them to login like so:
 
-`az login --service-principal -u <dev_url> -t <tenant_id> -p <client_key>`
+`az login --service-principal -u <app_id> -t <tenant_id> -p <client_key>`
 
-Where `dev_url` is the URL that you registered when you created your application, and `client_key` was they key you created during the registration process.
+Where `app_id` is the client id, and the `client_key` was they key you created during the registration process. Alternatively, you may pass the dev URL that you registered when you created your application for the -u option.
