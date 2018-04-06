@@ -52,4 +52,4 @@ env = Azure::Armrest::Environment.new(
 config = Azure::Armrest::Configuration.new(:environment => env, ...)
 ```
 
-Not all of these endpoints are required, but at a minimum you must set the `:name`, `:active_directory_authority`, `:resource_manager_url`. Otherwise, an error will be raised.
+Not all of these endpoints are required, but at a minimum you must set the `:name`, `:active_directory_authority`, and `:resource_manager_url`. Otherwise, an error will be raised.
