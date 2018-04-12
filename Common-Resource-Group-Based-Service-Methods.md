@@ -64,7 +64,7 @@ p nsg.properties.security_rules
 
 #### Get_By_Id and Delete_By_Id
 
-The get_by_id and delete_by_id methods allow you to get or delete a resource by its resource ID value, respectively. The resource ID is typically a string in the format of "/subscription/xxx/resourceGroups/yyy/virtualMachines/foo".
+The get_by_id and delete_by_id methods allow you to get or delete a resource by its resource ID value, respectively. The resource ID is typically a string in the format of e.g. "/subscription/xxx/resourceGroups/yyy/virtualMachines/foo".
 
 This will work for most services and subservices.
 
