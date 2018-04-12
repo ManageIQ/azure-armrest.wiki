@@ -4,7 +4,9 @@ The common set of methods are:
 
 * create
 * delete
+* delete_by_id
 * get
+* get_by_id
 * list
 * list_all
 * update
