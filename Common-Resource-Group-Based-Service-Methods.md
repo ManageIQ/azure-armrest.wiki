@@ -62,6 +62,24 @@ puts nsg.name
 p nsg.properties.security_rules
 ```
 
+#### Get_By_Id and Delete_By_Id
+
+The get_by_id and delete_by_id methods allow you to get or delete a resource by its resource ID value, respectively. The resource ID is typically a string in the format of "/subscription/xxx/resourceGroups/yyy/virtualMachines/foo".
+
+This will work for most services and subservices.
+
+This is handy when you have a nested resource ID and want to get detailed information for it. For example, to get information on a NIC associated with a VM you could do this:
+
+```
+Example:
+
+vms = Azure::Armrest::VirtualMachineService.new(conf)
+nis = Azure::Armrest::Network::NetworkInterfaceService.new(conf)
+
+vm = vms.get('some_vm', 'some_group')
+nic = nis.get_by_id(vm.properties.network_profile.network_interfaces.first.id)
+```
+
 #### List
 
 The list method takes a resource group. It returns a list of model objects for all instances of that resource found within the given resource group.
