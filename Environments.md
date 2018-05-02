@@ -1,6 +1,6 @@
 ### What's an Environment?
 
-An Azure "environment" is just a collection of endpoints that Azure uses to collect various pieces of information. The environment that you need depends on your credentials, which in turn can depend on your region. Or, in some cases, whether or not you work for a government entity.
+An Azure "environment" is just a collection of endpoints that Azure uses to collect various pieces of information. You may also see this called a "profile" by Microsoft. The environment that you need depends on your credentials, which in turn can depend on your region. Or, in some cases, whether or not you work for a government entity.
 
 Different environments typically have different sets of supported features. Please check the Azure documentation on each environment for details.
 
