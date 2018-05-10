@@ -58,7 +58,7 @@ Below is a sample program that looks for metrics for available memory on a parti
 ```
 require 'azure-armrest'
 
-conf = Azure::Armrest::ArmrestService.configure(<credentials>)
+conf = Azure::Armrest::Configuration.new(<credentials>)
 mets = Azure::Armrest::Insights::MetricsService.new(conf)
 
 rgroup  = 'your_group'
