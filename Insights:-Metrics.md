@@ -14,7 +14,7 @@ In September 2016, Azure updated the metrics API to provide a single cross-platf
 
 To see a list of the new metrics definitions, call the `:list_definitions` method with a resource object or resource ID:
 
-    conf = Azure::Armrest::ArmrestService.configure(<credentials>)
+    conf = Azure::Armrest::Configuration.new(<credentials>)
     mets = Azure::Armrest::Insights::MetricsService.new(conf)
 
     vm1  = vms.get(linuxvm, rgroup)
