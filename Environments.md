@@ -1,6 +1,6 @@
 ### What's an Environment?
 
-An Azure "environment" is just a collection of endpoints that Azure uses to collect various pieces of information. You may also see this called a "profile" by Microsoft. The environment that you need depends on your credentials, which in turn can depend on your region. Or, in some cases, whether or not you work for a government entity.
+An Azure "environment" is just a collection of endpoints that Azure uses to collect various pieces of information for its REST API. You may also see this called a "profile" by Microsoft. The environment that you need depends on your credentials, which in turn can depend on your region. Or, in some cases, whether or not you work for a government entity.
 
 Different environments typically have different sets of supported features. Please check the Azure documentation on each environment for details.
 
@@ -55,3 +55,20 @@ config = Azure::Armrest::Configuration.new(:environment => env, ...)
 ```
 
 Not all of these endpoints are required, but at a minimum you must set the `:name`, `:active_directory_authority`, and `:resource_manager_url`. Otherwise, an error will be raised.
+
+### Automatic Environment Discovery
+
+As of version 0.9.11 of the azure-armrest library, automatic discovery of essential endpoints is possible using the `Environment.discover` singleton method. Simply provide your resource manager endpoint and a new Environment object will be returned.
+
+Example:
+```
+   env = Azure::Armrest::Environment.discover(:url => 'http://your_resource_manager.com', :name => 'custom name')
+
+   # Returns an object with the following accessors set
+   env.name
+   env.active_directory_authority
+   env.active_directory_resource_id
+   env.gallery_url
+   env.graph_url
+   env.resource_manager_url
+```
