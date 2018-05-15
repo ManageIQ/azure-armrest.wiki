@@ -72,3 +72,5 @@ Example:
    env.graph_url
    env.resource_manager_url
 ```
+
+You can then use that environment object as part of a Configuration.
