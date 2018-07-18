@@ -144,6 +144,10 @@ p vmis.skus(offer, location, publisher)
 p vmis.versions(sku, offer, location, publisher)
 ```
 
+Note that you can skip the precise version value and instead use the string 'latest'. If used, it will use the latest version of the marketplace image.
+
+The only downside of doing this is that you will not be able to discern the version of the marketplace image at a later date by inspecting your VM's properties since it will always say "latest", even if it is no longer the most current version.
+
 ### Step 6: Provision a Virtual Machine
 
 Finally, the last step! For our purposes, we will assume a Ubuntu VM using the following information:
@@ -151,7 +155,7 @@ Finally, the last step! For our purposes, we will assume a Ubuntu VM using the f
 publisher = 'canonical'
 offer     = 'ubuntuserver'
 sku       = '16.04.0-LTS'
-version   = '16.04.201604203'
+version   = '16.04.201604203' # or 'latest'
 ```
 
 With that in place, we need two additional bits of information. First, the NIC we will attach to the VM. Once attached, we will have a public IP that we can ssh into. Second, we will need the storage account information.
