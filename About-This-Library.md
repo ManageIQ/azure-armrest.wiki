@@ -11,7 +11,8 @@ The following libraries are required to use this gem:
 * memoist
 * azure-signature
 * activesupport
-* nokogiri
+* parallel
+* addressable
 
 #### Development Dependencies
 
