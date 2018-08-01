@@ -85,8 +85,24 @@ vns = Azure::Armrest::Network::VirtualNetworkService.new(conf)
 # Get an existing virtual network
 vnet = vns.get('your_network', resource_group)
 
-# Create a new virtual network
-# TODO: Add this
+# Create a new virtual network (with subnet)
+options = {
+  :location => location,
+  :properties => {
+    :address_space => {
+      :address_prefixes => ['192.168.0.0/24']
+    },
+    :subnets => [
+      {
+        :name => 'default',
+        :properties => {
+          :address_prefix => '192.168.0.0/24'
+        }
+      }
+    ]
+  },
+}
+vns.create('your_network', resource_group, options)
 ```
 #### Additional information on creating virtual networks
 
