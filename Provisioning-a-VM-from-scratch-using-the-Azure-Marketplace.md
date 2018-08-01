@@ -102,6 +102,7 @@ options = {
     ]
   },
 }
+
 vns.create('your_network', resource_group, options)
 ```
 #### Additional information on creating virtual networks
