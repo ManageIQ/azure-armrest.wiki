@@ -177,14 +177,14 @@ sku       = '16.04.0-LTS'
 version   = '16.04.201604203' # or 'latest'
 ```
 
-With that in place, we need two additional bits of information. First, the NIC we will attach to the VM. Once attached, we will have a public IP that we can ssh into. Second, we will need the storage account information.
+With that in place, we need two additional bits of information. First, the NIC we will attach to the VM. Once attached, we will have a public IP that we can ssh into. Second, we will need the storage account information (unless using managed storage).
 
 ```
 nic     = nic.get('your_nic', resource_group)
 storage = sas.get('your_storage', resource_group)
 ```
 
-For storage purposes, we have to tell Azure where the VM will live exactly, in the form of a .vhd file. Best practices suggest that we should attach a GUID to the end of the file name to guarantee uniqueness, and put it in a subfolder that you can easily identify.
+When using unmanaged storage, we have to tell Azure where the VM will live exactly, in the form of a .vhd file. Best practices suggest that we should attach a GUID to the end of the file name to guarantee uniqueness, and put it in a subfolder that you can easily identify.
 
 ```
 require 'securerandom'
