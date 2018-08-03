@@ -231,6 +231,7 @@ options = {
         :sku       => sku,
         :version   => version
       },
+      # Omit or change this if using managed storage
       :osDisk => {
         :name         => storage.name,
         :vhd          => { :uri => target_uri },
