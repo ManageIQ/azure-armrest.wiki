@@ -14,7 +14,7 @@ Also keep in mind that I do not cover every possible option for all of the resou
 
 ### Step 1: Create Storage
 
-Update: This step is no longer necessary and should probably be skipped. Azure will use managed storage by default if you do not specify an unmanaged storage account. Generally speaking, you should use Azure's managed storage feature.
+_Update: This step is no longer necessary and should probably be skipped. Azure will use managed storage by default if you do not specify an unmanaged storage account. Generally speaking, you should use Azure's managed storage feature._
 
 In order to create a VM, you will need a storage account. You can use an existing one or create a new one. Keep in mind that multiple VM's can share a storage account. You do not need to create one for every VM. But I show both for our purposes:
 
