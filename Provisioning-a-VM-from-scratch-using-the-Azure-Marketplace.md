@@ -34,15 +34,6 @@ options = {
   :kind     => 'Storage'
 }
 
-# Old version
-sas.api_version = '2015-06-15'
-
-options = {
-  :location   => 'Central US',
-  :tags       => {:your_company => true},
-  :properties => {:accountType => 'Standard_LRS'}
-}
-
 sas.create('your_storage', resource_group, options)
 storage = sas.get('your_storage', resource_group)
 ```
