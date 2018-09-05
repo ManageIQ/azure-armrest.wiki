@@ -2,6 +2,26 @@
 
 Note that the information below assumes that you have the proper permissions to complete the various tasks that are laid out here.
 
+### Using the command line
+
+Be sure your account is associated with the correct tenant (directory) first. Then run this command:
+
+Subscription wide access:
+
+`az ad sp create-for-rbac -n some_name --role contributor --years 2`
+
+Pinned to a specific resource group:
+
+```
+az ad sp create-for-rbac \
+  --name some_name \
+  --role contributor \
+  --scopes /subscriptions/xxx/resourceGroups/some_group \
+  --years 2
+```
+
+You can specify multiple resource groups, change the role, time limit, etc, if desired.
+
 ### Using just the New Portal
 
 * Login to portal.azure.com and select the "Azure Active Directory" resource. Then click "App Registrations", and then click the "Add" (or "New Application Registration") button at the top.
