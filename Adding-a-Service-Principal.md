@@ -8,13 +8,11 @@ Be sure your account is associated with the correct subscription first:
 
 `az account set -s xxx`
 
-Then run this command:
-
-Subscription wide access:
+Then run this command for subscription wide access:
 
 `az ad sp create-for-rbac -n some_name --role contributor --years 2`
 
-Pinned to a specific resource group:
+Or pinned to a specific resource group:
 
 ```
 az ad sp create-for-rbac \
