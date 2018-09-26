@@ -4,7 +4,11 @@ Note that the information below assumes that you have the proper permissions to 
 
 ### Using the command line
 
-Be sure your account is associated with the correct tenant (directory) first. Then run this command:
+Be sure your account is associated with the correct subscription first:
+
+`az account set -s xxx`
+
+Then run this command:
 
 Subscription wide access:
 
