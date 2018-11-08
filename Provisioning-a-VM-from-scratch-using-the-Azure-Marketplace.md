@@ -19,10 +19,10 @@ _Update: This step is no longer necessary and should probably be skipped. Azure 
 In order to create a VM, you will need a storage account. You can use an existing one or create a new one. Keep in mind that multiple VM's can share a storage account. You do not need to create one for every VM. But I show both for our purposes:
 
 ```
-sas = Azure::Armrest::StorageService.new(conf)
+sas = Azure::Armrest::StorageAccountService.new(conf)
 
 # Use an existing storage account
-storage = sas.get('your_storage', resource_group)
+storage = sas.get('yourstorage', resource_group)
 
 # Create a new storage account
 
@@ -35,7 +35,7 @@ options = {
 }
 
 sas.create('your_storage', resource_group, options)
-storage = sas.get('your_storage', resource_group)
+storage = sas.get('yourstorage', resource_group)
 ```
 
 #### Additional information on creating a storage accounts
