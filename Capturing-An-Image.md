@@ -40,6 +40,10 @@ connection.create_executor do |exec|
 end
 ```
 
+For a Linux VM, ssh into the VM using net-ssh or the command line, and run the following:
+
+`sudo waagent -deprovision+user -force`
+
 ### Setup credentials
 
 You'll need to setup your credentials with a tenant ID, client ID, and client key. If you have more than one subscription associated with your tenant, I recommend specifying the subscription ID as well.
