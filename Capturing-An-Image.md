@@ -6,7 +6,9 @@ For our example, we'll assume that you've provisioned a Windows VM and that it's
 
 ### Get the winrm gem
 
-We'll need to run sysprep on the VM before we begin. Because this is a Windows VM, we'll need to use the winrm gem to run a command remotely. You could, of course, use Microsoft Remote Desktop instead and do this manually if you prefer.
+We'll need to run sysprep on the VM before we begin. Because this is a Windows VM, we'll need to use the winrm gem to run a command remotely.
+
+You could, of course, use Microsoft Remote Desktop instead and do this manually if you prefer. In fact, winrm may not be enabled by default, depending on the type of VM that you've provisioned.
 
     gem install winrm
 
@@ -15,26 +17,26 @@ With that installed, connect and run sysprep. This will automatically shutdown t
 ```
 require 'winrm'
 
-endpoint = 'http://1.2.3.4:5985/wsman' # Put actual IP here
-username = 'foo\Administrator' # Or whomever
-password = 'xxx' # Put real password here
+options = {
+  :endpoint          => 'http://1.2.3.4:5985/wsman' # Put actual IP here
+  :user              => 'foo\Administrator' # Or whomever
+  :password          => 'xxx' # Put real password here
+  :operation_timeout => 1800
+}
 
 # Your exact options may vary
-winrm = WinRM::WinRMWebService.new(
-  endpoint,
-  :ssl,
-  :user         => username,
-  :pass         => password,
-  :disable_sspi => true
-)
+connection = WinRM::Connection.new(options)
 
-winrm.set_timeout(1800) # YMMV
-script = "$Env:SystemRoot\system32\sysprep\sysprep.exe /generalize /oobe /shutdown"
+script = '$Env:SystemRoot\system32\sysprep\sysprep.exe /generalize /oobe /shutdown'
 
-winrm.create_executor do |exec|
-  results = exec.run_powershell_script(script)
-  error = results.stderr
-  puts "Error: #{error}" if error && error.size > 0
+connection.create_executor do |exec|
+  output = shell.run(script)
+
+  if output.stderr && output.stderr.size > 0
+    puts "OOPS: #{output.stderr}"
+  else
+    puts "RESULT: #{output.stdout.strip}"
+  end
 end
 ```
 
