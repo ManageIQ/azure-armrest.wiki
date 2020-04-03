@@ -117,7 +117,7 @@ Using the CLI for a managed VM:
 
 ### View it
 
-Your captured image now resides in the storage account as a blob. You can view it in the portal under Blob service -> system -> Microsoft.Compute -> Images -> your-test-container.
+For unmanaged images, your captured image now resides in the storage account as a blob. You can view it in the portal under Blob service -> system -> Microsoft.Compute -> Images -> your-test-container.
 
 You can also see it using the armrest gem like so:
 
@@ -126,6 +126,10 @@ sas = Azure::Armrest::StorageAccountService.new(conf)
 storage_acct_name = 'your_storage_acct'
 p sas.list_private_images(res_group)
 ```
+
+For managed images, you can see a list of images using the `Azure::Armrest::Storage::ImageService` instance we created earlier:
+
+`p ims.list_all`
 
 ### More Reading
 
