@@ -66,6 +66,10 @@ res_group = 'your_resource_group'
 vms.deallocate(windows_vm, res_group)
 ```
 
+Using the CLI you would do this:
+
+`az vm deallocate -n your_vm -g your_group`
+
 ### Generalize and Capture the VM
 
 Once the VM is deallocated, we need to first generalize it, i.e. make it suitable as an image that other VM's can then be provisioned from, then capture it.
@@ -80,6 +84,10 @@ options = {
 
 vms.capture(your_vm, options, res_group)
 ```
+
+Using the CLI for a managed VM:
+
+`az image create -n your-vm-img -g your-group --source your-vm`
 
 ### View it
 
