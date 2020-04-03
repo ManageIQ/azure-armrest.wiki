@@ -74,12 +74,18 @@ Using the CLI you would do this:
 
 `az vm deallocate -n your_vm -g your_group`
 
-### Generalize and Capture the VM
+### Generalize the VM
 
-Once the VM is deallocated, we need to first generalize it, i.e. make it suitable as an image that other VM's can then be provisioned from, then capture it.
+Once the VM is deallocated, we need to first generalize it, i.e. make it suitable as an image that other VM's can then be provisioned from:
+
+`vms.generalize(windows_vm, res_group)`
+
+### Create the Image
+
+If the VM you created is unmanaged (i.e. using unmanaged storage), then create an image using the `capture` method like so:
+
 ```
-vms.generalize(windows_vm, res_group)
-
+# Note that you can write these options like 'vhdPrefix' or 'vhd_prefix', as you choose
 options = {
   :vhdPrefix => "test-win2k12-img", # Or whatever
   :destinationContainerName => "your-test-container",
@@ -87,6 +93,22 @@ options = {
 }
 
 vms.capture(your_vm, options, res_group)
+```
+
+If the VM you created is managed (most likely), then you will need to create an image using a different service:
+
+```
+ims = Azure::Armrest::Storage::ImageService.new(conf)
+vm = vms.get(your_vm, res_group)
+
+options = {
+  :location => 'West US',
+  :properties => {
+    :source_virtual_machine => {:id => vm.id}
+  }
+}
+
+ims.create(name, group, options)
 ```
 
 Using the CLI for a managed VM:
