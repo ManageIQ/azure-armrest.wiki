@@ -134,3 +134,5 @@ For managed images, you can see a list of images using the `Azure::Armrest::Stor
 ### More Reading
 
 This documentation basically follows this blog post: http://www.codeisahighway.com/how-to-capture-your-own-custom-virtual-machine-image-under-azure-resource-manager-api/
+
+See also: https://docs.microsoft.com/en-us/azure/virtual-machines/linux/tutorial-custom-images
